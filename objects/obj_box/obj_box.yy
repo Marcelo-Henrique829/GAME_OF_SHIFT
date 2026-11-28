@@ -35,6 +35,9 @@
     "name":"spr_box_ph",
     "path":"sprites/spr_box_ph/spr_box_ph.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{
+    "name":"spr_box_ph",
+    "path":"sprites/spr_box_ph/spr_box_ph.yy",
+  },
   "visible":true,
 }

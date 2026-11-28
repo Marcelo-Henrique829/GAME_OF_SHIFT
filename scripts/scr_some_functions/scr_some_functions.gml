@@ -103,6 +103,112 @@ function scr_colisao_jogador_plataforma()
 
 #endregion
 
+#region Caixa arrastável
+
+/// Seleciona a caixa visível mais à frente ou encerra o arraste atual.
+function scr_caixa_atualizar_arraste(_pode_arrastar)
+{
+    if (!_pode_arrastar)
+    {
+        if (caixa_arrastando)
+        {
+            // Começa a queda sem herdar o deslocamento do mouse.
+            hspd = 0;
+            vspd = 0;
+        }
+        caixa_arrastando = false;
+        return;
+    }
+    if (!mouse_check_button_pressed(mb_left)) return;
+
+    var _selecionada = noone;
+    var _profundidade = infinity;
+    var _quantidade = instance_number(obj_box);
+    for (var _i = 0; _i < _quantidade; _i++)
+    {
+        var _caixa = instance_find(obj_box, _i);
+        if (!_caixa.caixa_ativa || !_caixa.visible || _caixa.image_alpha <= 0
+            || _caixa.sprite_index == -1) continue;
+        if (_caixa.depth <= _profundidade
+            && collision_point(mouse_x, mouse_y, _caixa, true, false) != noone)
+        {
+            _selecionada = _caixa;
+            _profundidade = _caixa.depth;
+        }
+    }
+
+    caixa_arrastando = (_selecionada == id);
+    if (!caixa_arrastando) return;
+
+    // Mantém o ponto clicado sob o mouse ao iniciar o arraste.
+    arraste_offset_x = mouse_x - x;
+    arraste_offset_y = mouse_y - y;
+}
+
+/// Calcula o deslocamento até o ponteiro dentro do círculo de arraste.
+function scr_caixa_calcular_velocidade_arraste(_raio)
+{
+    var _alvo_x = mouse_x - arraste_offset_x;
+    var _alvo_y = mouse_y - arraste_offset_y;
+    var _distancia = point_distance(arraste_origem_x, arraste_origem_y, _alvo_x, _alvo_y);
+    if (_distancia > _raio)
+    {
+        var _fator = _raio / _distancia;
+        _alvo_x = arraste_origem_x + (_alvo_x - arraste_origem_x) * _fator;
+        _alvo_y = arraste_origem_y + (_alvo_y - arraste_origem_y) * _fator;
+    }
+
+    // O primeiro eixo precisa respeitar o raio com o Y atual da caixa.
+    var _dy = y - arraste_origem_y;
+    var _alcance_x = sqrt(max(0, _raio * _raio - _dy * _dy));
+    hspd = clamp(_alvo_x, arraste_origem_x - _alcance_x, arraste_origem_x + _alcance_x) - x;
+    vspd = _alvo_y - y;
+}
+
+/// Aplica as colisões da caixa e os limites da sala e do arraste.
+function scr_caixa_resolver_movimento(_raio)
+{
+    // Calcula os limites a partir da máscara, incluindo o tamanho da caixa.
+    var _min_x = x - bbox_left;
+    var _max_x = x + room_width - 1 - bbox_right;
+    var _min_y = y - bbox_top;
+    var _max_y = y + room_height - 1 - bbox_bottom;
+    x = clamp(x, _min_x, _max_x);
+    y = clamp(y, _min_y, _max_y);
+
+    var _hspd_pedido = hspd;
+    var _vspd_pedido = vspd;
+    hspd = clamp(hspd, _min_x - x, _max_x - x);
+    vspd = clamp(vspd, _min_y - y, _max_y - y);
+    if (caixa_arrastando)
+    {
+        // Uma colisão em X pode mudar o alcance permitido em Y.
+        var _movimento_y = vspd;
+        vspd = 0;
+        scr_colision(collision_targets);
+
+        var _dx = x - arraste_origem_x;
+        var _alcance_y = sqrt(max(0, _raio * _raio - _dx * _dx));
+        vspd = clamp(y + _movimento_y, arraste_origem_y - _alcance_y,
+            arraste_origem_y + _alcance_y) - y;
+        vspd = clamp(vspd, _min_y - y, _max_y - y);
+
+        var _movimento_x = hspd;
+        hspd = 0;
+        scr_colision(collision_targets);
+        hspd = _movimento_x;
+    }
+    else
+    {
+        scr_colision(collision_targets);
+    }
+
+    if (hspd != _hspd_pedido) hspd = 0;
+    if (vspd != _vspd_pedido) vspd = 0;
+}
+
+#endregion
+
 #region Boing
 
 /// Inicializa o boing no evento Create da instância.
