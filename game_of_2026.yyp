@@ -116,7 +116,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"game_of_2026",
   "resources":[
@@ -351,6 +351,7 @@
     {"id":{"name":"spr_estante_4_ph","path":"sprites/spr_estante_4_ph/spr_estante_4_ph.yy",},},
     {"id":{"name":"spr_estante_lado_ph","path":"sprites/spr_estante_lado_ph/spr_estante_lado_ph.yy",},},
     {"id":{"name":"spr_explosion","path":"sprites/spr_explosion/spr_explosion.yy",},},
+    {"id":{"name":"spr_fds","path":"sprites/spr_fds/spr_fds.yy",},},
     {"id":{"name":"spr_folder_credits","path":"sprites/spr_folder_credits/spr_folder_credits.yy",},},
     {"id":{"name":"spr_folder","path":"sprites/spr_folder/spr_folder.yy",},},
     {"id":{"name":"spr_fridge_ph","path":"sprites/spr_fridge_ph/spr_fridge_ph.yy",},},
