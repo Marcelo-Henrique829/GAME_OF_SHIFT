@@ -13,13 +13,14 @@ s_shot = obj_shot;
 enum BOSS2
 {
 	B2_IN,	
-	B2_NOONE,
+	B2_ACT,
 	B2_SAME_SIDE,
 	B2_IN2,
-	B2_APROACH
+	B2_APROACH,
+	B2_NOONE
 }
 
-b_state = BOSS2.B2_IN2;
+b_state = BOSS2.B2_IN;
 
 #region boss behavior
 
@@ -27,7 +28,7 @@ boss_in = function()
 {		
    static timer = 300;	
 	timer--;
-	x = lerp(x,116,.1);
+	x = lerp(x,116,.006);
 	
   if(timer <= 0)
    {
@@ -43,12 +44,12 @@ boss_in = function()
 	  timer = 120;
 	  _sca = 1;
 	  _alp = 1;
-	  b_state = BOSS2.B2_NOONE; return 1;
+	  b_state = BOSS2.B2_ACT; return 1;
    	 }
    }	  
 }
 
-boss_noone = function()
+boss_act = function()
 {
 	static _timer = 800;
 	_timer--;
@@ -98,7 +99,7 @@ boss_in2 = function()
 
 	if(timer <= 0)	
 	 { 
-	    b_state = BOSS2.B2_APROACH; 
+	    b_state = choose(BOSS2.B2_APROACH,BOSS2.B2_SAME_SIDE,BOSS2.B2_NOONE);  
 		timer = 800;
 	 }
 }
@@ -137,5 +138,16 @@ boss_approach = function()
 
 }
 
+boss_noone = function()
+{
+	boss_move();
+	static _timer = choose(300,400,540);
+	_timer--;
+	if(_timer <= 0)
+	 {
+		b_state = choose(BOSS2.B2_APROACH,BOSS2.B2_SAME_SIDE,BOSS2.B2_NOONE);
+		_timer = choose(300,400,540);
+	 }
+}
 
 #endregion

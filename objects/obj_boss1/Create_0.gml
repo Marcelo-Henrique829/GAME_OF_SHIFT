@@ -15,13 +15,14 @@ s_shot = obj_shot;
 enum BOSS
 {
 	B_IN,	
-	B_NOONE,
+	B_ACT,
 	B_SAME_SIDE,
 	B_IN2,
-	B_APROACH
+	B_APROACH,
+	B_NOONE
 }
 
-b_state = BOSS.B_IN2;
+b_state = BOSS.B_IN;
 
 #region boss behavior
 
@@ -45,12 +46,12 @@ boss_in = function()
 	  timer = 120;
 	  _sca = 1;
 	  _alp = 1;
-	  b_state = BOSS.B_NOONE; return 1;
+	  b_state = BOSS.B_ACT; return 1;
    	 }
    }	  
 }
 
-boss_noone = function()
+boss_act = function()
 {
 	static _timer = 800;
 	_timer--;
@@ -122,7 +123,8 @@ boss_in2 = function()
 	
 	if(timer <= 0)	
 	 {
-	    b_state = BOSS.B_APROACH; 
+		y = room_height / 2 
+	    b_state = choose(BOSS.B_APROACH,BOSS.B_SAME_SIDE,BOSS.B_NOONE);
 		timer = 800;
 	 }
 	
@@ -137,6 +139,17 @@ boss_approach = function()
 	 }
 }
 
+boss_noone = function()
+{
+	boss_move();
+	static _timer = choose(300,400,540);
+	_timer--;
+	if(_timer <= 0)
+	 {
+		b_state = choose(BOSS.B_APROACH,BOSS.B_SAME_SIDE,BOSS.B_NOONE);
+		_timer = choose(300,400,540);
+	 }
+}
 
 #endregion
 
