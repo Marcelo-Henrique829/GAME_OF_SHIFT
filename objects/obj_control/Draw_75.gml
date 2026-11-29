@@ -30,7 +30,7 @@ with (obj_box)
 }
 #endregion
 
-#region Atalhos, fragmentos e memória
+#region Atalhos e fragmentos
 // Reaproveita as áreas de interação calculadas no End Step pelos próprios objetos.
 with (obj_shortcut)
 {
@@ -40,17 +40,12 @@ with (obj_memory_fragment)
 {
     if (visible && image_alpha > 0 && sprite_index != -1 && is_hovered) _selected = true;
 }
-with (obj_memory_image)
-{
-    if (visible && image_alpha > 0 && memoria_revelando && memoria_alpha > 0
-        && menu_hovered) _selected = true;
-}
 #endregion
 
 #region Painéis e menu do jogador
 // Os painéis atualizam o hover no fluxo de desenho. O menu do jogador também
 // mantém a seleção enquanto a animação de clique da opção está em andamento.
-if (room == rm_memory_palace)
+if (room == rm_memory_palace || room == rm_memory_room)
 {
     with (obj_panel)
     {

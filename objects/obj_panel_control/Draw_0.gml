@@ -1,17 +1,19 @@
-// Este controlador desenha os painéis do Palácio da Memória.
+if (room != rm_memory_palace && room != rm_memory_room) exit;
+
+var _total_paineis = instance_number(obj_panel);
+if (_total_paineis == 0) exit;
+
+// O Draw roda por viewport. Só a primeira passagem atualiza os painéis.
+painel_atualizar = true;
+for (var _vista = 0; view_enabled && _vista < view_current; ++_vista)
+{
+    if (!view_visible[_vista]) continue;
+    painel_atualizar = false;
+    break;
+}
+
 if (room == rm_memory_palace)
 {
-    var _total_paineis = instance_number(obj_panel);
-    if (_total_paineis == 0) exit;
-
-    // O Draw roda por viewport. Só a primeira passagem atualiza os painéis.
-    painel_atualizar = true;
-    for (var _vista = 0; view_enabled && _vista < view_current; ++_vista)
-    {
-        if (!view_visible[_vista]) continue;
-        painel_atualizar = false;
-        break;
-    }
     if (painel_atualizar) scr_processar_clique_painel_imagem();
 
     // Resolve a seleção antes de montar a ordem. O painel selecionado é desenhado por último.
@@ -72,6 +74,40 @@ if (room == rm_memory_palace)
             case 3:
                 scr_desenhar_painel_texto(_painel, "palace of memories", fn_UI_1, noone, painel_atualizar,
                     c_white, 1, 1, 0.15, 24, 0.22, 2.5, 0, 2);
+                break;
+
+            default:
+                if (_painel.visible && _painel.sprite_index != -1)
+                {
+                    draw_sprite_ext(_painel.sprite_index, _painel.image_index, _painel.x, _painel.y,
+                        _painel.image_xscale, _painel.image_yscale, _painel.image_angle,
+                        _painel.image_blend, scr_opacidade_painel(_painel));
+                }
+                break;
+        }
+    }
+}
+else
+{
+    for (var _i = 0; _i < _total_paineis; ++_i)
+    {
+        var _painel = instance_find(obj_panel, _i);
+        if (painel_atualizar) _painel.painel_hover = false;
+        switch (_painel.index)
+        {
+            case 0:
+                scr_desenhar_painel_texto(_painel, "MENU", fn_UI_1, rm_main_menu, painel_atualizar,
+                    c_white, 1, 1.08, 0.15, 24, 0.22, 2.5, 0, 2);
+                break;
+
+            case 1:
+                scr_desenhar_painel_texto(_painel, "MEMORIES", fn_UI_1, rm_memory_palace, painel_atualizar,
+                    c_white, 1, 1.08, 0.15, 24, 0.22, 2.5, 0, 2);
+                break;
+
+            case 2:
+                scr_desenhar_painel_texto(_painel, "NEXT", fn_UI_1, noone, painel_atualizar,
+                    c_white, 1, 1.08, 0.15, 24, 0.22, 2.5, 0, 2);
                 break;
 
             default:
