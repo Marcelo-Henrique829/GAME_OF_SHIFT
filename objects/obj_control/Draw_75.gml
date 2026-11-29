@@ -69,8 +69,8 @@ if (global.player_in_menu)
 
 #region Desenho na GUI
 // As coordenadas da GUI mantêm o cursor alinhado ao mouse durante o zoom da câmera.
-var _cursor = _selected ? spr_cursor_selected_ph : spr_cursor_iddle_ph;
+var _cursor = _selected ? spr_mouse_selected : spr_mouse;
 draw_sprite_ext(_cursor, 0,
     device_mouse_x_to_gui(0), device_mouse_y_to_gui(0),
-    1, 1, 0, c_white, 1);
+    0.5, 0.5, 0, c_white, 1);
 #endregion

@@ -28,7 +28,7 @@ grv = 0.5;
 hspd = 0;
 vspd = 0;
 collision_targets = [obj_ground, obj_player_platform, obj_box];
-var _collision_layer = layer_get_id("tlColision");
+var _collision_layer = layer_get_id("tlGrass");
 if (_collision_layer != -1)
 {
     var _collision_tilemap = layer_tilemap_get_id(_collision_layer);

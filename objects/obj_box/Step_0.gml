@@ -1,5 +1,5 @@
 var _raio = max(0, arraste_raio);
-sprite_index = caixa_arrastando ? spr_box_selected : spr_box_ph;
+sprite_index = caixa_arrastando ? spr_box_selected_2 : spr_box_3;
 var _pode_arrastar = mouse_check_button(mb_left) && caixa_ativa && visible
     && image_alpha > 0 && sprite_index != -1;
 

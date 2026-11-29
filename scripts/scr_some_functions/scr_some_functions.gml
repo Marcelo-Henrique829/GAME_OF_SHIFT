@@ -256,6 +256,69 @@ function scr_boing_draw(_disparar = false, _atualizar = true, _desenhar_sprite =
 
 #endregion
 
+#region Parallax
+
+/// Inicializa o parallax no Create do controlador de plataforma.
+function scr_parallax_iniciar()
+{
+    // 1 acompanha o cenário. Valores menores desaceleram a camada na tela.
+    var _configuracoes = [
+        { nome: "bg_foreground",      velocidade_x: 1.20, velocidade_y: 1.05 },
+        { nome: "bg_near_midground",  velocidade_x: 0.75, velocidade_y: 0.90 },
+        { nome: "bg_midground",       velocidade_x: 0.55, velocidade_y: 0.80 },
+        { nome: "bg_near_background", velocidade_x: 0.30, velocidade_y: 0.70 },
+        { nome: "bg_far_background",  velocidade_x: 0.12, velocidade_y: 0.55 }
+    ];
+
+    parallax_camadas = [];
+    parallax_camera_inicial = undefined;
+    for (var _i = 0; _i < array_length(_configuracoes); ++_i)
+    {
+        var _configuracao = _configuracoes[_i];
+        var _camada = layer_get_id(_configuracao.nome);
+        if (_camada == -1 || layer_background_get_id(_camada) == -1) continue;
+
+        array_push(parallax_camadas, {
+            id: _camada,
+            x_inicial: layer_get_x(_camada),
+            y_inicial: layer_get_y(_camada),
+            velocidade_x: _configuracao.velocidade_x,
+            velocidade_y: _configuracao.velocidade_y
+        });
+    }
+}
+
+/// Posiciona os fundos no End Step, após o Step da câmera.
+function scr_parallax_atualizar()
+{
+    if (array_length(parallax_camadas) == 0 || !view_enabled || !view_visible[0]) return;
+
+    var _camera = view_camera[0];
+    if (_camera == -1) return;
+
+    // O centro separa o deslocamento da câmera de uma mudança de zoom.
+    var _camera_x = camera_get_view_x(_camera) + camera_get_view_width(_camera) * 0.5;
+    var _camera_y = camera_get_view_y(_camera) + camera_get_view_height(_camera) * 0.5;
+    if (is_undefined(parallax_camera_inicial))
+    {
+        parallax_camera_inicial = { x: _camera_x, y: _camera_y };
+    }
+
+    var _deslocamento_x = _camera_x - parallax_camera_inicial.x;
+    var _deslocamento_y = _camera_y - parallax_camera_inicial.y;
+    for (var _i = 0; _i < array_length(parallax_camadas); ++_i)
+    {
+        var _fundo = parallax_camadas[_i];
+        if (!layer_exists(_fundo.id)) continue;
+
+        // A câmera já move o cenário na tela. O offset compensa parte desse movimento.
+        layer_x(_fundo.id, _fundo.x_inicial + _deslocamento_x * (1 - _fundo.velocidade_x));
+        layer_y(_fundo.id, _fundo.y_inicial + _deslocamento_y * (1 - _fundo.velocidade_y));
+    }
+}
+
+#endregion
+
 #region Configuração do gerador
 
 /// @function scr_bolhas_iniciar_gerador()

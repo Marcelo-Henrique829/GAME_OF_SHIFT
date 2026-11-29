@@ -6,3 +6,7 @@ room_music_sound = snd_frutiger_aero_music;
 #region Bolhas
 scr_bolhas_iniciar_gerador();
 #endregion
+
+#region Parallax
+scr_parallax_iniciar();
+#endregion

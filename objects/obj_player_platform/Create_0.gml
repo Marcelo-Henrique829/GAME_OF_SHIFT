@@ -102,7 +102,7 @@ dir_state = "down";
 
 // Usa o chão, as caixas e o tilemap tlColision da sala atual como colisores.
 collision_targets = [obj_ground, obj_box];
-var _collision_layer = layer_get_id("tlColision");
+var _collision_layer = layer_get_id("tlGrass");
 if (_collision_layer != -1)
 {
     var _collision_tilemap = layer_tilemap_get_id(_collision_layer);

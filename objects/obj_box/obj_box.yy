@@ -32,12 +32,12 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_box_ph",
-    "path":"sprites/spr_box_ph/spr_box_ph.yy",
+    "name":"spr_box_3",
+    "path":"sprites/spr_box_3/spr_box_3.yy",
   },
   "spriteMaskId":{
-    "name":"spr_box_ph",
-    "path":"sprites/spr_box_ph/spr_box_ph.yy",
+    "name":"spr_box_3",
+    "path":"sprites/spr_box_3/spr_box_3.yy",
   },
   "visible":true,
 }
