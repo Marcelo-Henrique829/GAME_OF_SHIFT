@@ -65,6 +65,8 @@
     {"$GMFolder":"","%Name":"Spaceship","folderPath":"folders/Spaceship.yy","name":"Spaceship","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Objetos","folderPath":"folders/Spaceship/Objetos.yy","name":"Objetos","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"boss","folderPath":"folders/Spaceship/Objetos/boss.yy","name":"boss","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"b1","folderPath":"folders/Spaceship/Objetos/boss/b1.yy","name":"b1","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"b2","folderPath":"folders/Spaceship/Objetos/boss/b2.yy","name":"b2","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"effects","folderPath":"folders/Spaceship/Objetos/effects.yy","name":"effects","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"gba","folderPath":"folders/Spaceship/Objetos/gba.yy","name":"gba","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"inimigos","folderPath":"folders/Spaceship/Objetos/inimigos.yy","name":"inimigos","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -114,7 +116,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.0.27",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"game_of_2026",
   "resources":[
@@ -142,7 +144,9 @@
     {"id":{"name":"obj_block2","path":"objects/obj_block2/obj_block2.yy",},},
     {"id":{"name":"obj_block3","path":"objects/obj_block3/obj_block3.yy",},},
     {"id":{"name":"obj_boss_gun","path":"objects/obj_boss_gun/obj_boss_gun.yy",},},
+    {"id":{"name":"obj_boss_gun2","path":"objects/obj_boss_gun2/obj_boss_gun2.yy",},},
     {"id":{"name":"obj_boss1","path":"objects/obj_boss1/obj_boss1.yy",},},
+    {"id":{"name":"obj_boss2","path":"objects/obj_boss2/obj_boss2.yy",},},
     {"id":{"name":"obj_box","path":"objects/obj_box/obj_box.yy",},},
     {"id":{"name":"obj_buble_jump","path":"objects/obj_buble_jump/obj_buble_jump.yy",},},
     {"id":{"name":"obj_buble","path":"objects/obj_buble/obj_buble.yy",},},

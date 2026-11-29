@@ -9,8 +9,8 @@
   "name":"obj_boss_gun",
   "overriddenProperties":[],
   "parent":{
-    "name":"boss",
-    "path":"folders/Spaceship/Objetos/boss.yy",
+    "name":"b1",
+    "path":"folders/Spaceship/Objetos/boss/b1.yy",
   },
   "parentObjectId":null,
   "persistent":false,
