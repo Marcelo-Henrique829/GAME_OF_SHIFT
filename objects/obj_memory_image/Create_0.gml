@@ -10,7 +10,7 @@ memoria_imagens = [
 ];
 
 // A moldura acompanha o tamanho de cada imagem. Use -1 para ocultá-la.
-memoria_moldura_sprite = spr_window_template_ph;
+memoria_moldura_sprite = spr_window_1;
 #endregion
 
 #region Animação de revelação

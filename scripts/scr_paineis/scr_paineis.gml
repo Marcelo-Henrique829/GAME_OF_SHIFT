@@ -14,7 +14,7 @@
 /// @param _distancia_texto Espaço em pixels entre a borda inferior da imagem e a legenda.
 function scr_desenhar_painel_imagem(_painel, _imagem, _texto = "",
     _escala_base = 0.1, _multiplicador_hover = 1.08, _multiplicador_selecao = 4.8, _velocidade_lerp = 0.15,
-    _moldura = spr_window_template_ph, _fonte_texto = fn_UI_2, _escala_texto = 1,
+    _moldura = spr_window_1, _fonte_texto = fn_UI_2, _escala_texto = 1,
     _cor_texto = c_black, _distancia_texto = 5)
 {
     // Aplica a escala inicial na primeira chamada ou quando a imagem troca.

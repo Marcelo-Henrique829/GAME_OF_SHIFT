@@ -32,10 +32,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"spr_player_plataformer_ph_iddleRight",
-    "path":"sprites/spr_player_plataformer_ph_iddleRight/spr_player_plataformer_ph_iddleRight.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }

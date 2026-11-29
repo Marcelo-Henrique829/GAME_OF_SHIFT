@@ -3,7 +3,7 @@
 if (!janela_ativa || sprite_index == -1) exit;
 
 // Ajusta a moldura ao tamanho exato da máscara.
-var _moldura = spr_window_template_ph;
+var _moldura = spr_window_1;
 var _scale_x = sprite_get_width(sprite_index) / sprite_get_width(_moldura) * image_xscale;
 var _scale_y = sprite_get_height(sprite_index) / sprite_get_height(_moldura) * image_yscale;
 

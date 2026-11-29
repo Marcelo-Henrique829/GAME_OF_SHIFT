@@ -44,8 +44,8 @@
   },
   "origin":0,
   "parent":{
-    "name":"Sprites",
-    "path":"folders/Compartilhado/Interface/Sprites.yy",
+    "name":"ui",
+    "path":"folders/Compartilhado/ui.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
