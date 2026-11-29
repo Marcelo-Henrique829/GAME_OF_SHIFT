@@ -14,10 +14,12 @@ enum BOSS2
 {
 	B2_IN,	
 	B2_NOONE,
-	B2_SAME_SIDE
+	B2_SAME_SIDE,
+	B2_IN2,
+	B2_APROACH
 }
 
-b_state = BOSS2.B2_IN;
+b_state = BOSS2.B2_IN2;
 
 #region boss behavior
 
@@ -59,7 +61,7 @@ boss_noone = function()
 		if(x <= -20)
 		     {
 				y = 178;
-				x =  room_width + 500;			
+				x =  room_width + 1800;			
 				b_state = BOSS2.B2_SAME_SIDE;
 			 }
 	 }
@@ -67,16 +69,39 @@ boss_noone = function()
 
 boss_same_side = function()
 {
-	
-	x-= 5;
+	static _num = 0;
+	x-= 10;
 	
 		if(x <= 0 - 280)
 		     {
+				_num +=1; 
 				y = 178;
 				x = room_width + 300;				
 			 } 
+		
+		if(_num >= 5)
+		 {
+			_num = 0; 
+			y = room_height / 2;
+			x = -40;
+			b_state = BOSS2.B2_IN2;
+		 }
+		
 }
 
+boss_in2 = function()
+{
+	static timer = 300;	
+	timer--;
+	x = lerp(x,116,.1);
+	boss_move();
+
+	if(timer <= 0)	
+	 { 
+	    b_state = BOSS2.B2_APROACH; 
+		timer = 800;
+	 }
+}
 
 damage = function()
 {	
@@ -86,7 +111,6 @@ damage = function()
 			hitstop(2,70);
 			global.bosshp -=0.0999;
 			hp-=0.0999;
-
 		}		
 }
 
@@ -102,5 +126,16 @@ boss_move = function()
 	
 	//y+=b_vspd;
 }
+
+boss_approach = function()
+{
+	x = lerp(x,room_width / 2,.002);	
+	if(x >= (room_width / 2) - 200)
+	 {
+		b_state = BOSS2.B2_IN2;
+	 }
+
+}
+
 
 #endregion

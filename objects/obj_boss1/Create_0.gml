@@ -16,19 +16,20 @@ enum BOSS
 {
 	B_IN,	
 	B_NOONE,
-	B_SAME_SIDE
+	B_SAME_SIDE,
+	B_IN2,
+	B_APROACH
 }
 
-b_state = BOSS.B_IN;
+b_state = BOSS.B_IN2;
 
 #region boss behavior
 
 boss_in = function()
-{	
-	
+{		
    static timer = 300;	
 	timer--;
-	x = lerp(x,1250,.1);
+	x = lerp(x,1250,.006);
 	
   if(timer <= 0)
    {
@@ -62,7 +63,7 @@ boss_noone = function()
 		if(x >= room_width + 50)
 		     {
 				y = 590;
-				x = -500;				
+				x = -1500;				
 				b_state = BOSS.B_SAME_SIDE;
 			 }
 	 }
@@ -91,14 +92,52 @@ boss_move = function()
 }
 
 boss_same_side = function()
-{
-	x+= 5;	
+{	
+	static _num = 0;
+	x+= 10;	
 		if(x >= room_width + 280)
 		     {
+				_num += 1; 
 				y = 590;
 				x = -300;				
 			 } 
+		
+		if(_num >= 5)
+		 {
+			_num = 0; 
+			y = room_height / 2;
+			x = room_width + 130;
+			b_state = BOSS.B_IN2;
+		 }
+	
+	
 }
+
+boss_in2 = function()
+{
+	static timer = 300;	
+	timer--;
+	x = lerp(x,1250,.1);
+	boss_move(); 
+	
+	if(timer <= 0)	
+	 {
+	    b_state = BOSS.B_APROACH; 
+		timer = 800;
+	 }
+	
+}
+
+boss_approach = function()
+{
+	x = lerp(x,room_width / 2,.002);	
+	if(x <= (room_width / 2) + 200)
+	 {
+		b_state = BOSS.B_IN2;
+	 }
+}
+
+
 #endregion
 
 #region draw functions

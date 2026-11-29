@@ -19,6 +19,6 @@ timer--;
 		_s.image_yscale = 3;
 		_s.hspeed = lengthdir_x(s_spd,image_angle);
 		_s.vspeed = lengthdir_y(s_spd,image_angle);
-		timer = 80;
+		timer = 50;
 	 }
 }

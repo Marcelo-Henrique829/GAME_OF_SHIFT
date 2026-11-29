@@ -2,7 +2,9 @@ damage();
 
 switch(b_state)
 {
-	case BOSS.B_NOONE: boss_noone();		 break;
-	case BOSS.B_IN:	   boss_in();			 break;
-	case BOSS.B_SAME_SIDE: boss_same_side(); break;
+	case BOSS.B_NOONE:      boss_noone();		 break;
+	case BOSS.B_IN:			boss_in();			 break;
+	case BOSS.B_SAME_SIDE:  boss_same_side();    break;
+	case BOSS.B_IN2:		boss_in2();			 break;
+	case BOSS.B_APROACH:	boss_approach();	 break;
 }
