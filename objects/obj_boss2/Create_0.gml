@@ -13,7 +13,8 @@ s_shot = obj_shot;
 enum BOSS2
 {
 	B2_IN,	
-	B2_NOONE
+	B2_NOONE,
+	B2_SAME_SIDE
 }
 
 b_state = BOSS2.B2_IN;
@@ -47,10 +48,35 @@ boss_in = function()
 
 boss_noone = function()
 {
-	static _move = 20;
+	static _timer = 800;
+	_timer--;
 	boss_move();
 	//x -= _move;
+	if(_timer <= 0 )
+	 {
+		x -= 10;
+		
+		if(x <= -20)
+		     {
+				y = 178;
+				x =  room_width + 500;			
+				b_state = BOSS2.B2_SAME_SIDE;
+			 }
+	 }
 }
+
+boss_same_side = function()
+{
+	
+	x-= 5;
+	
+		if(x <= 0 - 280)
+		     {
+				y = 178;
+				x = room_width + 300;				
+			 } 
+}
+
 
 damage = function()
 {	
@@ -66,10 +92,13 @@ damage = function()
 
 boss_move = function()
 {
-	static vel = 0;
-	vel += .1000000000000;
-
-	y -= cos(vel)  * 2;
+	static vely = 0;
+	vely += .1000000000000;
+	y -= cos(vely);
+	
+	static velx = 0;
+	velx += .1000000;	
+	x += sin(velx) * 10;
 	
 	//y+=b_vspd;
 }

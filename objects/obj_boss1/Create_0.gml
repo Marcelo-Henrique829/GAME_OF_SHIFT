@@ -15,7 +15,8 @@ s_shot = obj_shot;
 enum BOSS
 {
 	B_IN,	
-	B_NOONE
+	B_NOONE,
+	B_SAME_SIDE
 }
 
 b_state = BOSS.B_IN;
@@ -50,9 +51,21 @@ boss_in = function()
 
 boss_noone = function()
 {
-	static _move = 20;
+	static _timer = 800;
+	_timer--;
 	boss_move();
 	//x -= _move;
+	if(_timer <= 0 )
+	 {
+		x += 10;
+		
+		if(x >= room_width + 50)
+		     {
+				y = 590;
+				x = -500;				
+				b_state = BOSS.B_SAME_SIDE;
+			 }
+	 }
 }
 
 damage = function()
@@ -70,12 +83,22 @@ boss_move = function()
 {
 	static vel = 0;
 	vel += .1000000000000;
-
 	y += cos(vel)  * 2;
 	
-	//y+=b_vspd;
+	static velx = 0;
+	velx += .1000000;	
+	x -= sin(velx) * 10;
 }
 
+boss_same_side = function()
+{
+	x+= 5;	
+		if(x >= room_width + 280)
+		     {
+				y = 590;
+				x = -300;				
+			 } 
+}
 #endregion
 
 #region draw functions
