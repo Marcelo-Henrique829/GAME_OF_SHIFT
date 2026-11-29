@@ -27,6 +27,7 @@
     {"name":"inst_6C9030FF","path":"rooms/Rm_platform_test/Rm_platform_test.yy",},
     {"name":"inst_79DE3D1C","path":"rooms/Rm_platform_test/Rm_platform_test.yy",},
     {"name":"inst_7C5F803F","path":"rooms/Rm_platform_test/Rm_platform_test.yy",},
+    {"name":"inst_1C0E3331","path":"rooms/Rm_platform_test/Rm_platform_test.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -53,6 +54,7 @@
         {"$GMRInstance":"v4","%Name":"inst_6C9030FF","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6C9030FF","objectId":{"name":"obj_buble_jump","path":"objects/obj_buble_jump/obj_buble_jump.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":0.15909092,"scaleY":0.15909092,"x":1251.0,"y":608.5,},
         {"$GMRInstance":"v4","%Name":"inst_79DE3D1C","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_79DE3D1C","objectId":{"name":"obj_buble_jump","path":"objects/obj_buble_jump/obj_buble_jump.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":0.15909092,"scaleY":0.15909092,"x":567.0,"y":548.5,},
         {"$GMRInstance":"v4","%Name":"inst_7C5F803F","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_7C5F803F","objectId":{"name":"obj_buble_jump","path":"objects/obj_buble_jump/obj_buble_jump.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":0.15909092,"scaleY":0.15909092,"x":2739.5,"y":620.0,},
+        {"$GMRInstance":"v4","%Name":"inst_1C0E3331","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1C0E3331","objectId":{"name":"obj_pop_up","path":"objects/obj_pop_up/obj_pop_up.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":544.0,"y":448.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"tlColision","depth":200,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"tlColision","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":88,"SerialiseWidth":438,"TileCompressedData":[
           -219,0,-219,-2147483648,-219,0,-219,-2147483648,-219,0,-219,-2147483648,-219,0,-219,-2147483648,-219,
