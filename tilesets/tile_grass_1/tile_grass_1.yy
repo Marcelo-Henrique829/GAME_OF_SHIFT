@@ -2,7 +2,7 @@
   "$GMTileSet":"v1",
   "%Name":"tile_grass_1",
   "autoTileSets":[
-    {"$GMAutoTileSet":"","%Name":"autotile_1","closed_edge":false,"name":"autotile_1","resourceType":"GMAutoTileSet","resourceVersion":"2.0","tiles":[10,13,12,2,5,9,0,1,4,0,11,3,18,17,19,0,],},
+    {"$GMAutoTileSet":"","%Name":"autotile_1","closed_edge":false,"name":"autotile_1","resourceType":"GMAutoTileSet","resourceVersion":"2.0","tiles":[10,13,12,2,20,9,43,1,21,39,11,3,18,17,19,0,],},
   ],
   "macroPageTiles":{
     "SerialiseHeight":0,

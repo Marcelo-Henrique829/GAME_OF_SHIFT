@@ -10,3 +10,5 @@ scr_bolhas_iniciar_gerador();
 #region Parallax
 scr_parallax_iniciar();
 #endregion
+
+checkpoint_salvo = undefined;

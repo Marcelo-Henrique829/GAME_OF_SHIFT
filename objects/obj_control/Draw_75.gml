@@ -40,6 +40,18 @@ with (obj_memory_fragment)
 {
     if (visible && image_alpha > 0 && sprite_index != -1 && is_hovered) _selected = true;
 }
+with (obj_buble_jump)
+{
+    if (is_hovered) _selected = true;
+}
+with (obj_cd_check_point)
+{
+    if (visible && image_alpha > 0 && sprite_index != -1
+        && collision_point(mouse_x, mouse_y, id, true, false) != noone)
+    {
+        _selected = true;
+    }
+}
 #endregion
 
 #region Painéis e menu do jogador

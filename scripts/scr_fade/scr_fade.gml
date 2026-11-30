@@ -37,6 +37,14 @@ function scr_fade_in(_draw_overlay = false)
 			// A tela está coberta: troca para a sala escolhida pelo controller.
 			if (fade_restart_room)
 			{
+				// O controlador local é recriado pelo room_restart().
+				global.checkpoint_reinicio = undefined;
+				var _controle_fase = instance_find(obj_plataformer_control, 0);
+				if (player_dead_active && _controle_fase != noone)
+				{
+					global.checkpoint_reinicio = _controle_fase.checkpoint_salvo;
+				}
+
 				// Reiniciar a mesma room não altera seu ID; prepara a reabertura aqui.
 				fade_restart_room = false;
 				player_dead_active = false;
