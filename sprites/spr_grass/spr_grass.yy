@@ -19,8 +19,7 @@
   "height":192,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"da5f7ede-267f-446a-8087-326e1adc04fb","blendMode":0,"displayName":"default","isLocked":false,"name":"da5f7ede-267f-446a-8087-326e1adc04fb","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
-    {"$GMImageLayer":"","%Name":"ff3b7b10-6e15-4c9d-a5f3-fc0d0f7bacea","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"ff3b7b10-6e15-4c9d-a5f3-fc0d0f7bacea","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"c74d13b8-1ba5-477f-a872-db5e9090f34c","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"c74d13b8-1ba5-477f-a872-db5e9090f34c","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_grass",
   "nineSlice":null,

@@ -9,8 +9,8 @@
   "name":"obj_spike",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objetos",
-    "path":"folders/Plataforma/Objetos.yy",
+    "name":"elements",
+    "path":"folders/Plataforma/elements.yy",
   },
   "parentObjectId":null,
   "persistent":false,
