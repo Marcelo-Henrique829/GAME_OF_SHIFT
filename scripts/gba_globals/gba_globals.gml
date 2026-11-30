@@ -3,6 +3,7 @@ global.gba_block02 = 0;
 global.gba_block03 = 0;
 
 global.room_plataformer_level = [rm_platform_level_1];
+global.trilha_plataforma_nivel_1 = undefined;
 global.checkpoint_reinicio = undefined;
 
 global.memory_fragment = {

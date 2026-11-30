@@ -71,6 +71,15 @@ function aud_play_sound(_sound, _priority = AUDIO_PRIORITY.AMBIENT, _loop = fals
     return audio_play_sound_ext(_params);
 }
 
+/// Toca o som do boing com um pitch sorteado para esta reprodução.
+function aud_play_boing()
+{
+    if (!audio_group_is_loaded(ag_SoundEffect)) return;
+
+    var _pitch = random_range(0.70, 1.50);
+    aud_play_sound(snd_jump_sfx, AUDIO_PRIORITY.PLAYER, false, 1, undefined, _pitch);
+}
+
 /// @function aud_update_footsteps(_sound)
 /// @description Mantém o ciclo de passos do jogador na superfície atual. Use -1 para parar.
 function aud_update_footsteps(_sound = -1)

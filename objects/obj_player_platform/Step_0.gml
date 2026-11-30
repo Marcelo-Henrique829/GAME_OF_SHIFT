@@ -126,6 +126,11 @@ if (state != PlayerStatePlatformer.STOP && !global.player_in_menu)
             fall_shake_elapsed += 1 / max(1, game_get_speed(gamespeed_fps));
             if (fall_shake_elapsed >= max(0, fall_shake_delay))
             {
+                if (state != PlayerStatePlatformer.DEAD && audio_group_is_loaded(ag_SoundEffect))
+                {
+                    aud_play_sound(snd_box_impact_sfx, AUDIO_PRIORITY.PLAYER);
+                }
+
                 var _shake_time = fall_shake_elapsed - max(0, fall_shake_delay);
                 var _strength = max(0, fall_shake_strength) + _shake_time * max(0, fall_shake_growth);
                 var _limit = clamp(fall_shake_max_strength, 0, 60);

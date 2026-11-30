@@ -233,7 +233,11 @@ function scr_boing_draw(_disparar = false, _atualizar = true, _desenhar_sprite =
     if (_atualizar)
     {
         _duracao = max(0, round(_duracao));
-        if (_disparar) boing_frames = _duracao;
+        if (_disparar)
+        {
+            boing_frames = _duracao;
+            if (_duracao > 0 && instance_exists(obj_plataformer_control)) aud_play_boing();
+        }
         boing_frames = min(boing_frames, _duracao);
 
         // O seno alterna os eixos enquanto o lerp reduz a amplitude até zero.
