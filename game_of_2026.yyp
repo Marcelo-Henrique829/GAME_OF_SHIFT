@@ -398,6 +398,7 @@
     {"id":{"name":"spr_memory_ph","path":"sprites/spr_memory_ph/spr_memory_ph.yy",},},
     {"id":{"name":"spr_mini_mesa_ph","path":"sprites/spr_mini_mesa_ph/spr_mini_mesa_ph.yy",},},
     {"id":{"name":"spr_mouse_selected","path":"sprites/spr_mouse_selected/spr_mouse_selected.yy",},},
+    {"id":{"name":"spr_mouse_to_click","path":"sprites/spr_mouse_to_click/spr_mouse_to_click.yy",},},
     {"id":{"name":"spr_mouse","path":"sprites/spr_mouse/spr_mouse.yy",},},
     {"id":{"name":"spr_muisc_symbol","path":"sprites/spr_muisc_symbol/spr_muisc_symbol.yy",},},
     {"id":{"name":"spr_npc_portrait_test","path":"sprites/spr_npc_portrait_test/spr_npc_portrait_test.yy",},},

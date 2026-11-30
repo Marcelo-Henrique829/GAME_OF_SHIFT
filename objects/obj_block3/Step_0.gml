@@ -4,10 +4,12 @@ image_alpha = clamp(image_alpha,0,1);
 
 if(image_angle == 180)
  {
+	image_blend = c_green; 
 	global.gba_block03 = 1;
  }
 else
  {
+	image_blend = c_red; 
 	global.gba_block03 = 0;
  }
 

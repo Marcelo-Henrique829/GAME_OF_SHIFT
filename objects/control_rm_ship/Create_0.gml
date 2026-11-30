@@ -63,7 +63,7 @@ create_base_enemy = function()
 
 create_explode_enemy = function()
 {
-	static timer_create = 300;
+	static timer_create = 900;
 	timer_create--;
 	if(timer_create <= 0)
 	 {
