@@ -29,16 +29,17 @@ damage = function()
 {
 	
 	if(place_meeting(x,y,s_shot)) //levando tiro
-		{			
+		{		
+			screen_shake(8,8); 
 			hitstop(2,40);
 			hp--;
-			screen_shake(8,8); 
 		}	
 		
 	if(hp <= 0)
 	 {
 	    screen_shake(10,12);  
 		state = ENEMY_BASE_STATES.EXPLODE;
+		global.spaceships_points+=0.1;
 		sprite_index = spr_explosion;
 	 }
 }

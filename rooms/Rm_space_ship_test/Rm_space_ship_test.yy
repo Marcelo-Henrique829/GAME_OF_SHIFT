@@ -10,8 +10,8 @@
     {"name":"inst_4FF559C8","path":"rooms/Rm_space_ship_test/Rm_space_ship_test.yy",},
     {"name":"inst_D5D24788","path":"rooms/Rm_space_ship_test/Rm_space_ship_test.yy",},
     {"name":"inst_2EDCA7A3","path":"rooms/Rm_space_ship_test/Rm_space_ship_test.yy",},
-    {"name":"inst_6547B5CD","path":"rooms/Rm_space_ship_test/Rm_space_ship_test.yy",},
-    {"name":"inst_7EF00CEE","path":"rooms/Rm_space_ship_test/Rm_space_ship_test.yy",},
+    {"name":"inst_59F282BC","path":"rooms/Rm_space_ship_test/Rm_space_ship_test.yy",},
+    {"name":"inst_307BE8B7","path":"rooms/Rm_space_ship_test/Rm_space_ship_test.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -28,8 +28,8 @@
         {"name":"g_NoiseTexture","type":2,"value":"_filter_large_blur_noise",},
       ],"resourceType":"GMREffectLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"enemys","depth":400,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
-        {"$GMRInstance":"v4","%Name":"inst_6547B5CD","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6547B5CD","objectId":{"name":"obj_boss2","path":"objects/obj_boss2/obj_boss2.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1515.0,"y":377.0,},
-        {"$GMRInstance":"v4","%Name":"inst_7EF00CEE","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_7EF00CEE","objectId":{"name":"obj_boss1","path":"objects/obj_boss1/obj_boss1.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":-158.0,"y":416.0,},
+        {"$GMRInstance":"v4","%Name":"inst_59F282BC","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_59F282BC","objectId":{"name":"oEnemy_sps","path":"objects/oEnemy_sps/oEnemy_sps.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":3591.0,"y":416.0,},
+        {"$GMRInstance":"v4","%Name":"inst_307BE8B7","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_307BE8B7","objectId":{"name":"oEnemy_sps","path":"objects/oEnemy_sps/oEnemy_sps.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":-4254.0,"y":384.0,},
       ],"layers":[],"name":"enemys","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"space_ship","depth":500,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_68E39700","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_68E39700","objectId":{"name":"obj_space_ship","path":"objects/obj_space_ship/obj_space_ship.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":-41.0,"y":820.5,},

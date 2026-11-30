@@ -1,4 +1,4 @@
-hp = 10;
+hp = 40;
 spd = 4; 
 shot = oWreckage;
 ship = obj_space_ship;
@@ -63,7 +63,7 @@ damage = function()
 	if(place_meeting(x,y,s_shot)) //levando tiro
 		{			
 			screen_shake(8,12); 
-			hitstop(2,40);
+			hitstop(2,60);
 			hp--;
 		}
 		
@@ -71,6 +71,7 @@ damage = function()
 	 {
 	    screen_shake(10,12);  
 		state = EN03_STATES.EXPLODE;
+		
 		sprite_index = spr_explosion;
 	 }
 }
@@ -81,5 +82,6 @@ explode = function()
 		if(image_index >= image_number-1)
 		 {
 			instance_destroy();
+			global.spaceships_points+=2;
 		 }
 }

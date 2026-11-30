@@ -10,3 +10,5 @@ draw_sprite_ext(_cursor, 0,
     1, 1, 0, c_white, 1);
 		
 black_screen();	
+
+draw_text(20,20,global.spaceships_points);

@@ -4,10 +4,21 @@ room_music_sound = snd_space_ship_music;
 #endregion
 
 randomise();
-enemys = [oEnemy_sps,oEnemy_explode,oEnemy03];
+enemys = [oEnemy_sps,oEnemy_explode,oEnemy03,oEnemy04,oEnemyp_follow];
 gba = obj_gba;
 gba_blocks = [obj_block1,obj_block2,obj_block3];
 ship = obj_space_ship;
+
+
+enum RM_SPS 
+{
+	ENEMY,
+	STOP,
+	BOSS,
+
+}
+
+sps_rm_state = RM_SPS.ENEMY;
 
 #region surface
 global.surface = surface_create(room_width,room_height);
@@ -52,7 +63,7 @@ create_base_enemy = function()
 
 create_explode_enemy = function()
 {
-	static timer_create = 100;
+	static timer_create = 300;
 	timer_create--;
 	if(timer_create <= 0)
 	 {
@@ -72,7 +83,7 @@ create_explode_enemy = function()
 
 create_enemy_shooter = function()
 {
-	static _timer = 300;
+	static _timer = 720;
 	_timer--;
 	var _posy = choose(-151,994);
 	var _posx = room_width / 2;
@@ -83,6 +94,29 @@ create_enemy_shooter = function()
 		static _t_max = 20;
 		_timer =irandom_range(game_get_speed(gamespeed_fps)*_t_min,
 		game_get_speed(gamespeed_fps)*_t_max);
+	 }
+}
+
+create_middle_enemy = function()
+{
+	static _timer = 1600;
+	_timer--;
+	if(_timer <= 0)
+	 {
+		instance_create_layer(-20,0,"enemys",enemys[3]);
+		_timer = choose(2200,3600,5800,7000);
+	 }
+	
+}
+
+create_enemy_follow = function()
+{
+	static _timer = game_get_speed(gamespeed_fps) * 30;
+	_timer--;
+	if(_timer <= 0)
+	 {
+		instance_create_layer(0,0,"enemys",enemys[4]);
+		_timer = game_get_speed(gamespeed_fps) * irandom_range(40,70);
 	 }
 }
 
@@ -110,5 +144,32 @@ black_screen = function()
 			_time = game_get_speed(gamespeed_fps) * 10;  
 			global.black_screen = 0;		
 		  }
+
+}
+
+enemy_mode = function()
+{
+	
+create_enemy_shooter();
+create_base_enemy();
+create_explode_enemy();
+create_middle_enemy();
+create_enemy_follow();
+
+//if(global.spaceships_points)
+// {
+ 
+// }
+
+}
+
+stop_mode = function()
+{
+	static _timer =	360;
+	_timer--;	
+	if(_timer <= 0)
+	 {
+		sps_rm_state = [2]
+	 }
 
 }

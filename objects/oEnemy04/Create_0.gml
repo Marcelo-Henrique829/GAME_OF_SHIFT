@@ -61,11 +61,12 @@ shot = function()
 }
 
 explode = function()
-{
+{		
 		screen_shake(12,12);
 		if(image_index >= image_number-1)
 		 {
 			instance_destroy();
+			global.spaceships_points+=4;
 		 }
 }
 
@@ -75,7 +76,7 @@ damage = function()
 		{
 			hp--;
 			screen_shake(2,2); 
-			hitstop(2,70);			
+			hitstop(2,80);			
 			_x += random_range(6,10);
 			_y += random_range(8,12);
 		}
