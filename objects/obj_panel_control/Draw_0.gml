@@ -106,7 +106,7 @@ else
                 break;
 
             case 2:
-                scr_desenhar_painel_texto(_painel, "NEXT", fn_UI_1, noone, painel_atualizar,
+                scr_desenhar_painel_texto(_painel, "NEXT", fn_UI_1, global.memory_fragment.proxima_fase, painel_atualizar,
                     c_white, 1, 1.08, 0.15, 24, 0.22, 2.5, 0, 2);
                 break;
 

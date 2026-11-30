@@ -27,6 +27,18 @@ if (!variable_struct_exists(_coletados, _sala_origem))
     }
 }
 
+// A memória desta sala define o destino do NEXT e libera a próxima fase no menu.
+var _fases = global.room_plataformer_level;
+global.memory_fragment.proxima_fase = noone;
+for (var _i = 0; _i + 1 < array_length(_fases); ++_i)
+{
+    if (_fases[_i] != room) continue;
+
+    global.memory_fragment.proxima_fase = _fases[_i + 1];
+    global.plataformer_level_atual = max(global.plataformer_level_atual, _i + 2);
+    break;
+}
+
 // O controller cobre a tela, troca de sala e revela a memória na chegada.
 _controller.fade_target_room = target_room;
 _controller.fade_restart_room = false;
