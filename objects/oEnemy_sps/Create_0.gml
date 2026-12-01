@@ -33,12 +33,14 @@ damage = function()
 			screen_shake(8,8); 
 			hitstop(2,40);
 			hp--;
+			spaceship_play_enemy_damage();
 		}	
 		
 	if(hp <= 0)
 	 {
 	    screen_shake(10,12);  
 		state = ENEMY_BASE_STATES.EXPLODE;
+		aud_play_sound(sfx_enemy_explosion, AUDIO_PRIORITY.ENEMY);
 		global.spaceships_points+=0.1;
 		sprite_index = spr_explosion;
 	 }

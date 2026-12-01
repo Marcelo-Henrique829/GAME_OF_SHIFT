@@ -39,6 +39,8 @@ divide = function()
 	var _spd = 7.4;  
 	if(timer_divide <= 0)
 	 {
+		// Toca a explosão uma vez antes de espalhar os destroços.
+		aud_play_sound(sfx_enemy_explosion, AUDIO_PRIORITY.ENEMY);
 		for(var i = 0; i <= 7;i++)
 		 {	
 			dust_effect(x,y); 

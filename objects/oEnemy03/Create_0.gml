@@ -47,6 +47,7 @@ shoot = function()
 		var _shot = instance_create_layer(x,y,"shot",shot);
 		_shot.hspeed = lengthdir_x(13,image_angle);
 		_shot.vspeed = lengthdir_y(13,image_angle);
+		aud_play_sound(sfx_enemy_shot, AUDIO_PRIORITY.ENEMY, false, 0.5);
 		_timer = 120;
 	 }	
 }
@@ -65,6 +66,7 @@ damage = function()
 			screen_shake(8,12); 
 			hitstop(2,60);
 			hp--;
+			spaceship_play_enemy_damage();
 		}
 		
 	if(global.spaceships_points >= 10.5)
@@ -74,6 +76,8 @@ damage = function()
 		
 	if(hp <= 0)
 	 {
+		// O dano ainda é checado durante a animação de explosão.
+		if (sprite_index != spr_explosion) aud_play_sound(sfx_enemy_explosion, AUDIO_PRIORITY.ENEMY);
 	    screen_shake(10,12);  
 		state = EN03_STATES.EXPLODE;
 		

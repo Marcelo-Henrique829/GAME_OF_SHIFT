@@ -56,6 +56,7 @@ shot = function()
 		_s.vspeed = lengthdir_y(50,image_angle);
 		_s.image_xscale = 3.2;
 		_s.image_yscale = 3.2;
+		aud_play_sound(sfx_enemy_shot, AUDIO_PRIORITY.ENEMY, false, 0.5);
 		_t_shot = 20;
 	 }
 }
@@ -75,6 +76,7 @@ damage = function()
 	if(place_meeting(x,y,obj_shot)) //levando tiro
 		{
 			hp--;
+			spaceship_play_enemy_damage();
 			screen_shake(2,2); 
 			hitstop(2,80);			
 			_x += random_range(6,10);
@@ -88,6 +90,8 @@ damage = function()
 	
 	if(hp <= 0)
 	 {
+		// Toca só na troca para o sprite de explosão.
+		if (sprite_index != spr_explosion) aud_play_sound(sfx_enemy_explosion, AUDIO_PRIORITY.ENEMY);
 		screen_shake(20,30); 
 		sprite_index = spr_explosion; 
 		state = ENEMY4.DEATH;

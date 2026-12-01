@@ -73,11 +73,19 @@ ship_control = function()
 	  }  
   
   //controle de velocidade
+  var _estava_movendo = hspd != 0 || vspd != 0;
   hspd = (k_right - k_left) * acel;
   vspd = (k_down - k_up) * acel;
   
  // hspd = clamp(hspd,-m_hspd,m_hspd);
   vspd = clamp(vspd,-m_vspd,m_vspd);
+
+  // Toca a propulsão ao iniciar o movimento, sem sobrepor o próprio som.
+  if (!_estava_movendo && (hspd != 0 || vspd != 0)
+      && state != SHIP_STATE.DEFEAT && !audio_is_playing(sfx_player_propulsao))
+  {
+      aud_play_sound(sfx_player_propulsao, AUDIO_PRIORITY.PLAYER, false, 0.35);
+  }
  	
 	/*if(!k_right || !k_left)
 		{hdps = lerp(hspd,0,.1);}
@@ -104,6 +112,8 @@ ship_control = function()
 	   {
 			hp -= 1;
 			damage = 1;
+			// O som acompanha a perda de vida.
+			aud_play_sound(sfx_player_damage, AUDIO_PRIORITY.PLAYER);
 			dust_effect(x,y);
 			screen_shake(30,32);
 			hitstop(3,20);
@@ -162,6 +172,10 @@ shoting = function()
 		 shot.image_xscale = sign(image_xscale * (hspd + -1));
 		 shot.hspeed = _shot_spd * image_xscale;
 		 timer_shot = deley_shot;
+
+		 // Alterna os sons dos disparos e reduz o ganho para a rajada.
+		 var _som_tiro = choose(sfx_player_shot, sfx_player_shot2, sfx_player_shot3);
+		 aud_play_sound(_som_tiro, AUDIO_PRIORITY.PLAYER, false, 0.25);
 }
 //morredo
 ship_defeat = function()

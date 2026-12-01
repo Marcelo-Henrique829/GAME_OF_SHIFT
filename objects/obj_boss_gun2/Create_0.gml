@@ -19,6 +19,7 @@ timer--;
 		_s.image_yscale = 3;
 		_s.hspeed = lengthdir_x(s_spd,image_angle);
 		_s.vspeed = lengthdir_y(s_spd,image_angle);
+		aud_play_sound(sfx_enemy_shot, AUDIO_PRIORITY.ENEMY, false, 0.5);
 		timer = 40;
 	 }
 }

@@ -4,6 +4,15 @@ global.histop = 0;
 global.bosshp = 400;
 global.spaceships_points = 0;
 
+// O dano pode ocorrer em quadros consecutivos. Deixa o som atual terminar.
+function spaceship_play_enemy_damage()
+{
+    if (!audio_is_playing(sfx_enemy_damage))
+    {
+        aud_play_sound(sfx_enemy_damage, AUDIO_PRIORITY.ENEMY);
+    }
+}
+
 function dust_effect(_x,_y)
 {
   if(surface_exists(global.surface))

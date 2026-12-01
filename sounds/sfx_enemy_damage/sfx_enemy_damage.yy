@@ -2,8 +2,8 @@
   "$GMSound":"v2",
   "%Name":"sfx_enemy_damage",
   "audioGroupId":{
-    "name":"audiogroup_default",
-    "path":"audiogroups/audiogroup_default",
+    "name":"ag_SoundEffect",
+    "path":"audiogroups/ag_SoundEffect",
   },
   "bitDepth":1,
   "channelFormat":0,

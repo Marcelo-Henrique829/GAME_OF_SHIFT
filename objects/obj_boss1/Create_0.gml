@@ -78,6 +78,7 @@ damage = function()
 			hitstop(2,70);
 			global.bosshp -=0.0999;
 			hp-=0.0999;
+			spaceship_play_enemy_damage();
 		}		
 }
 

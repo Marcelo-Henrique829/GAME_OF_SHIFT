@@ -145,6 +145,8 @@ valid = function()
 			if(global.gba_block01 = true && global.gba_block02 = true && global.gba_block03 = true)
 			 {
 				ship.hp+=1;
+				// Confirma a solução do quebra-cabeça.
+				aud_play_sound(sfx_gba_valid, AUDIO_PRIORITY.UI, false, 0.5);
 				if(instance_exists(block[0]) || instance_exists(block[1]) || instance_exists(block[2]))
 				 {
 					instance_destroy(block[0]);

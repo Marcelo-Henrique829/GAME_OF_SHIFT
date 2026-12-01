@@ -119,7 +119,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"game_of_2026",
   "resources":[
@@ -276,7 +276,6 @@
     {"id":{"name":"sfx_enemy_shot","path":"sounds/sfx_enemy_shot/sfx_enemy_shot.yy",},},
     {"id":{"name":"sfx_gba_click","path":"sounds/sfx_gba_click/sfx_gba_click.yy",},},
     {"id":{"name":"sfx_gba_valid","path":"sounds/sfx_gba_valid/sfx_gba_valid.yy",},},
-    {"id":{"name":"sfx_hp_up","path":"sounds/sfx_hp_up/sfx_hp_up.yy",},},
     {"id":{"name":"sfx_inimigo_propulsao","path":"sounds/sfx_inimigo_propulsao/sfx_inimigo_propulsao.yy",},},
     {"id":{"name":"sfx_player_damage","path":"sounds/sfx_player_damage/sfx_player_damage.yy",},},
     {"id":{"name":"sfx_player_propulsao","path":"sounds/sfx_player_propulsao/sfx_player_propulsao.yy",},},

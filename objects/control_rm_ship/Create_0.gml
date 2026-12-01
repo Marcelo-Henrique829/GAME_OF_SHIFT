@@ -57,6 +57,8 @@ create_base_enemy = function()
 			var random_posy = choose(-350,-200,163,398,935,1250);  
 			var _enemy = instance_create_layer(random_posx,random_posy,"enemys",enemys[0]);
 		  }
+		// Um som de propulsão por grupo de inimigos que entra na fase.
+		aud_play_sound(sfx_inimigo_propulsao, AUDIO_PRIORITY.ENEMY, false, 0.35);
 		timer_create = choose(120,240,300);
 	 }
 }

@@ -7,8 +7,3 @@ global.plataformer_level_atual = 1;
 global.trilha_plataforma_nivel_1 = undefined;
 global.checkpoint_reinicio = undefined;
 
-global.memory_fragment = {
-    total: 0,
-    coletados_por_sala: {},
-    proxima_fase: noone
-};
