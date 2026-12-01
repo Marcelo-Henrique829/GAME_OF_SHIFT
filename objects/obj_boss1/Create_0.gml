@@ -19,7 +19,8 @@ enum BOSS
 	B_SAME_SIDE,
 	B_IN2,
 	B_APROACH,
-	B_NOONE
+	B_NOONE,
+	B_DEATH
 }
 
 b_state = BOSS.B_IN;
@@ -78,7 +79,6 @@ damage = function()
 			hitstop(2,70);
 			global.bosshp -=0.0999;
 			hp-=0.0999;
-			spaceship_play_enemy_damage();
 		}		
 }
 
@@ -150,6 +150,17 @@ boss_noone = function()
 		b_state = choose(BOSS.B_APROACH,BOSS.B_SAME_SIDE,BOSS.B_NOONE);
 		_timer = choose(300,400,540);
 	 }
+}
+
+boss_death = function()
+{
+	y -= 5;
+	
+	if(y >= room_height + 40)
+	 {
+		instance_destroy();
+	 }
+	
 }
 
 #endregion
