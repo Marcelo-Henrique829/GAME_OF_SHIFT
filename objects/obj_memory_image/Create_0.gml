@@ -1,8 +1,12 @@
 #region Imagens e moldura
+// O fragmento já foi contado na chegada. O primeiro libera memory_2.
+var _fragmentos_anteriores = max(0, global.memory_fragment.total - 1);
+var _id_memoria = min(MEMORY_ID.memory_2 + _fragmentos_anteriores, MEMORY_ID.memory_4);
+
 // Adicione uma entrada por imagem. Os offsets são relativos à posição do objeto.
 memoria_imagens = [
     {
-        sprite: spr_memory_ph_2,
+        sprite: global.memories[_id_memoria].sprite,
         subimagem: 0,
         offset_x: 0,
         offset_y: 30
@@ -16,7 +20,7 @@ memoria_moldura_sprite = spr_window_1;
 #region Animação de revelação
 // Escala 1 corresponde ao tamanho original. Valores menores no lerp suavizam a entrada.
 memoria_escala_inicial = 0.5;
-memoria_escala_final = 0.7;
+memoria_escala_final = 1.3;
 memoria_lerp = 0.08;
 #endregion
 

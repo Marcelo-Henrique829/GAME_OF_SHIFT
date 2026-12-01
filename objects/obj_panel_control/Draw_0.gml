@@ -53,7 +53,7 @@ if (room == rm_memory_palace)
                 break;
 
             case 2:
-                if (global.memory_fragment.total > -1)
+                if (global.memory_fragment.total > 0)
                 {
                     var _memoria = global.memories[MEMORY_ID.memory_2];
                     scr_desenhar_painel_imagem(_painel, _memoria.sprite, _memoria.texto, 0.3);
@@ -70,8 +70,20 @@ if (room == rm_memory_palace)
                 break;
 
             case 4:
+                if (global.memory_fragment.total > 1)
+                {
+                    var _id_memoria = _painel.index == 4 ? MEMORY_ID.memory_3 : MEMORY_ID.memory_3;
+                    var _memoria = global.memories[_id_memoria];
+                    scr_desenhar_painel_imagem(_painel, _memoria.sprite, _memoria.texto, 0.3);
+                }
+                else
+                {
+                    scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked");
+                }
+                break;
+
             case 5:
-                if (global.memory_fragment.total > -1)
+                if (global.memory_fragment.total > 2)
                 {
                     var _id_memoria = _painel.index == 4 ? MEMORY_ID.memory_3 : MEMORY_ID.memory_4;
                     var _memoria = global.memories[_id_memoria];
@@ -82,6 +94,15 @@ if (room == rm_memory_palace)
                     scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked");
                 }
                 break;
+            
+            case 6: scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked"); break;
+            case 7: scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked"); break;
+            case 8: scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked"); break;
+            case 9: scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked"); break;
+            case 10: scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked"); break;
+            case 11: scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked"); break;
+            case 12: scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked"); break;
+            case 13: scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked"); break;
 
             default:
                 if (_painel.visible && _painel.sprite_index != -1)
@@ -96,10 +117,14 @@ if (room == rm_memory_palace)
 }
 else
 {
+    var _memorias_completas = global.memory_fragment.total >= global.max_memories;
     for (var _i = 0; _i < _total_paineis; ++_i)
     {
         var _painel = instance_find(obj_panel, _i);
         if (painel_atualizar) _painel.painel_hover = false;
+        // Com a coleção completa, só o painel central recebe desenho e clique.
+        if (_memorias_completas && _painel.index != 2) continue;
+
         switch (_painel.index)
         {
             case 0:
@@ -113,7 +138,9 @@ else
                 break;
 
             case 2:
-                scr_desenhar_painel_texto(_painel, "NEXT", fn_UI_1, global.memory_fragment.proxima_fase, painel_atualizar,
+                var _rotulo = _memorias_completas ? "MEMORIES" : "NEXT";
+                var _destino = _memorias_completas ? rm_memory_palace : global.memory_fragment.proxima_fase;
+                scr_desenhar_painel_texto(_painel, _rotulo, fn_UI_1, _destino, painel_atualizar,
                     c_white, 1, 1.08, 0.15, 24, 0.22, 2.5, 0, 2);
                 break;
 

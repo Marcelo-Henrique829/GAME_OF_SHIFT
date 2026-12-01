@@ -1,10 +1,11 @@
 
 global.memory_fragment = {
-    total: 0,
+    total: 2,
     coletados_por_sala: {},
     proxima_fase: noone
 };
 
+global.max_memories = 3
 
 enum MEMORY_ID
 {
