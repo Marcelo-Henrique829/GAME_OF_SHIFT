@@ -1,6 +1,6 @@
 
 global.memory_fragment = {
-    total: 2,
+    total: 0,
     coletados_por_sala: {},
     proxima_fase: noone
 };

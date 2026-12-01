@@ -80,7 +80,6 @@ instance_obj = function(_obj = obj_credit_arquive)
 	  }		
 		
 		if(_qtd_instance <= 5) exit;
-		show_message("deixe de graça");
 		instance_destroy(obj_credit_arquive);
 }
 

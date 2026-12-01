@@ -45,6 +45,13 @@ function scr_fade_in(_draw_overlay = false)
 					global.checkpoint_reinicio = _controle_fase.checkpoint_salvo;
 				}
 
+				var _reiniciar_sala = true;
+				var _controle_nave = instance_find(control_rm_ship, 0);
+				if (_controle_nave != noone && !is_undefined(_controle_nave.derrota_reinicio_sala))
+				{
+					_reiniciar_sala = _controle_nave.concluir_derrota();
+				}
+
 				// Reiniciar a mesma room não altera seu ID; prepara a reabertura aqui.
 				fade_restart_room = false;
 				player_dead_active = false;
@@ -54,7 +61,7 @@ function scr_fade_in(_draw_overlay = false)
 				fade_out_active = true;
 				fade_out_progress = 1;
 				global.fade_active = true;
-				room_restart();
+				if (_reiniciar_sala) room_restart();
 			}
 			else room_goto(fade_target_room);
 			fade_in_active = false;

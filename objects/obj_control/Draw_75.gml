@@ -1,7 +1,7 @@
 #region Visibilidade do cursor
 // A transição oculta o cursor. Fora dela, as salas e interfaces abaixo o habilitam.
 if (global.fade_active) exit;
-var _show_cursor = (room == rm_main_menu || room == rm_memory_palace)
+var _show_cursor = (room == rm_main_menu || room == rm_memory_palace || room == rm_end)
     || instance_exists(obj_plataformer_control) || instance_exists(obj_player_platform)
     || instance_exists(obj_memory_image);
 if (instance_exists(obj_UI_player) && global.player_in_menu) _show_cursor = true;
@@ -57,7 +57,7 @@ with (obj_cd_check_point)
 #region Painéis e menu do jogador
 // Os painéis atualizam o hover no fluxo de desenho. O menu do jogador também
 // mantém a seleção enquanto a animação de clique da opção está em andamento.
-if (room == rm_memory_palace || room == rm_memory_room)
+if (room == rm_memory_palace || room == rm_memory_room || room == rm_end)
 {
     with (obj_panel)
     {

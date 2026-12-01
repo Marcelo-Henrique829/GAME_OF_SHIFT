@@ -48,7 +48,7 @@ boss_in = function()
 	  timer = 520;
    	 }
    }
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 116;
@@ -73,7 +73,7 @@ boss_act = function()
 				_timer = 800;
 			 }
 	 }
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 116;
@@ -100,7 +100,7 @@ boss_same_side = function()
 			x = -40;
 			b_state = BOSS2.B2_IN2;
 		 }
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 116;
@@ -120,7 +120,7 @@ boss_in2 = function()
 	    b_state = choose(BOSS2.B2_APROACH,BOSS2.B2_SAME_SIDE,BOSS2.B2_NOONE);  
 		timer = 800;
 	 }
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 116;
@@ -149,7 +149,7 @@ boss_move = function()
 	velx += .1000000;	
 	x += sin(velx) * 10;
 	
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 116;
@@ -164,7 +164,7 @@ boss_approach = function()
 	 {
 		b_state = BOSS2.B2_IN2;
 	 }
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 116;
@@ -182,7 +182,7 @@ boss_noone = function()
 		b_state = choose(BOSS2.B2_APROACH,BOSS2.B2_SAME_SIDE,BOSS2.B2_NOONE);
 		_timer = choose(300,400,540);
 	 }
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 116;
