@@ -13,7 +13,6 @@
   "defaultScriptType":1,
   "Folders":[
     {"$GMFolder":"","%Name":"Compartilhado","folderPath":"folders/Compartilhado.yy","name":"Compartilhado","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"spr_memories","folderPath":"folders/Compartilhado/spr_memories.yy","name":"spr_memories","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Interface","folderPath":"folders/Compartilhado/Interface.yy","name":"Interface","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Fontes","folderPath":"folders/Compartilhado/Interface/Fontes.yy","name":"Fontes","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Objetos","folderPath":"folders/Compartilhado/Interface/Objetos.yy","name":"Objetos","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -32,6 +31,7 @@
     {"$GMFolder":"","%Name":"Efeitos","folderPath":"folders/Compartilhado/Objetos/Efeitos.yy","name":"Efeitos","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"ph","folderPath":"folders/Compartilhado/ph.yy","name":"ph","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"salas","folderPath":"folders/Compartilhado/salas.yy","name":"salas","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"spr_memories","folderPath":"folders/Compartilhado/spr_memories.yy","name":"spr_memories","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Testes","folderPath":"folders/Compartilhado/Testes.yy","name":"Testes","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Objetos","folderPath":"folders/Compartilhado/Testes/Objetos.yy","name":"Objetos","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Sprites","folderPath":"folders/Compartilhado/Testes/Sprites.yy","name":"Sprites","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -118,7 +118,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.0.27",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"game_of_2026",
   "resources":[
@@ -263,6 +263,7 @@
     {"id":{"name":"scr_inventario_ptcli","path":"scripts/scr_inventario_ptcli/scr_inventario_ptcli.yy",},},
     {"id":{"name":"scr_inventory","path":"scripts/scr_inventory/scr_inventory.yy",},},
     {"id":{"name":"scr_jogador_topdown","path":"scripts/scr_jogador_topdown/scr_jogador_topdown.yy",},},
+    {"id":{"name":"scr_memories","path":"scripts/scr_memories/scr_memories.yy",},},
     {"id":{"name":"scr_obj_ptcl","path":"scripts/scr_obj_ptcl/scr_obj_ptcl.yy",},},
     {"id":{"name":"scr_paineis","path":"scripts/scr_paineis/scr_paineis.yy",},},
     {"id":{"name":"scr_player_dead","path":"scripts/scr_player_dead/scr_player_dead.yy",},},

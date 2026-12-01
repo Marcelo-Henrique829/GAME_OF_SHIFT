@@ -43,10 +43,9 @@ if (room == rm_memory_palace)
         switch (_painel.index)
         {
             case 0:
-                // A primeira memória abre após a coleta de um fragmento.
-                    scr_desenhar_painel_imagem(_painel, spr_memory_1, "Eu não me lembro de muita coisa mas concerteza eu não me lembrava de ser tão feio",0.3);
-
-            break;
+                var _memoria = global.memories[MEMORY_ID.memory_1];
+                scr_desenhar_painel_imagem(_painel, _memoria.sprite, _memoria.texto, 0.3);
+                break;
 
             case 1:
                 scr_desenhar_painel_texto(_painel, "Menu", fn_UI_1, rm_main_menu, painel_atualizar,
@@ -54,10 +53,10 @@ if (room == rm_memory_palace)
                 break;
 
             case 2:
-                // O segundo painel exige dois fragmentos.
-                if (global.memory_fragment.total > 0)
+                if (global.memory_fragment.total > -1)
                 {
-                    scr_desenhar_painel_imagem(_painel, spr_memory_ph_2, "Memória");
+                    var _memoria = global.memories[MEMORY_ID.memory_2];
+                    scr_desenhar_painel_imagem(_painel, _memoria.sprite, _memoria.texto, 0.3);
                 }
                 else
                 {
@@ -68,6 +67,20 @@ if (room == rm_memory_palace)
             case 3:
                 scr_desenhar_painel_texto(_painel, "palace of memories", fn_UI_1, noone, painel_atualizar,
                     c_white, 1, 1, 0.15, 24, 0.22, 2.5, 0, 2);
+                break;
+
+            case 4:
+            case 5:
+                if (global.memory_fragment.total > -1)
+                {
+                    var _id_memoria = _painel.index == 4 ? MEMORY_ID.memory_3 : MEMORY_ID.memory_4;
+                    var _memoria = global.memories[_id_memoria];
+                    scr_desenhar_painel_imagem(_painel, _memoria.sprite, _memoria.texto, 0.3);
+                }
+                else
+                {
+                    scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked");
+                }
                 break;
 
             default:

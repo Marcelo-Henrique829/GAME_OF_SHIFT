@@ -153,7 +153,7 @@ function scr_desenhar_painel_bloqueado(_painel, _imagem, _texto)
 function scr_opacidade_painel(_painel)
 {
     var _ao_fundo = global.selected.is_selected && global.selected.index != _painel.index;
-    return _painel.image_alpha * (_ao_fundo ? 0.4 : 1);
+    return _ao_fundo ? 0 : _painel.image_alpha;
 }
 
 /// Seleciona o painel sob o mouse. Um segundo clique nele limpa global.selected.
