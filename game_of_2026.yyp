@@ -119,7 +119,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.1.0.27",
   },
   "name":"game_of_2026",
   "resources":[
@@ -246,6 +246,7 @@
     {"id":{"name":"oEnemyp_follow","path":"objects/oEnemyp_follow/oEnemyp_follow.yy",},},
     {"id":{"name":"oWreckage","path":"objects/oWreckage/oWreckage.yy",},},
     {"id":{"name":"riccelly","path":"objects/riccelly/riccelly.yy",},},
+    {"id":{"name":"rm_end","path":"rooms/rm_end/rm_end.yy",},},
     {"id":{"name":"rm_main_menu","path":"rooms/rm_main_menu/rm_main_menu.yy",},},
     {"id":{"name":"rm_memory_palace","path":"rooms/rm_memory_palace/rm_memory_palace.yy",},},
     {"id":{"name":"rm_memory_room","path":"rooms/rm_memory_room/rm_memory_room.yy",},},
@@ -551,9 +552,10 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
-    {"roomId":{"name":"rm_memory_palace","path":"rooms/rm_memory_palace/rm_memory_palace.yy",},},
-    {"roomId":{"name":"Rm_space_ship_test","path":"rooms/Rm_space_ship_test/Rm_space_ship_test.yy",},},
     {"roomId":{"name":"rm_main_menu","path":"rooms/rm_main_menu/rm_main_menu.yy",},},
+    {"roomId":{"name":"rm_memory_palace","path":"rooms/rm_memory_palace/rm_memory_palace.yy",},},
+    {"roomId":{"name":"rm_end","path":"rooms/rm_end/rm_end.yy",},},
+    {"roomId":{"name":"Rm_space_ship_test","path":"rooms/Rm_space_ship_test/Rm_space_ship_test.yy",},},
     {"roomId":{"name":"rm_platform_level_1","path":"rooms/rm_platform_level_1/rm_platform_level_1.yy",},},
     {"roomId":{"name":"rm_platform_level_2","path":"rooms/rm_platform_level_2/rm_platform_level_2.yy",},},
     {"roomId":{"name":"rm_memory_room","path":"rooms/rm_memory_room/rm_memory_room.yy",},},

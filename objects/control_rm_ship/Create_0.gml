@@ -19,6 +19,7 @@ enum RM_SPS
 }
 
 sps_rm_state = RM_SPS.ENEMY;
+boss_fragmento = noone;
 
 #region surface
 global.surface = surface_create(room_width,room_height);
@@ -169,9 +170,9 @@ stop_mode = function()
 {
 	static _timer =	500;
 	_timer--;	
-	show_debug_message(_timer);
 	if(_timer <= 0)
 	 {
+	  global.bosshp = SPACESHIP_BOSS_HP;
 	  instance_create_layer(0 - 150,0 - 150,"enemys",obj_boss1);
 	  instance_create_layer(0 - 150,0 - 150,"enemys",obj_boss2);		 
 	  sps_rm_state = RM_SPS.BOSS;
@@ -182,44 +183,57 @@ stop_mode = function()
 
 boss_mode = function()
 {
-	
-	
+    // Os dois chefes usam o mesmo HP e somem ao terminar a animação de derrota.
+    if (boss_fragmento != noone || global.bosshp > 0
+        || instance_exists(obj_boss1) || instance_exists(obj_boss2)) return;
+
+    boss_fragmento = instance_create_layer(room_width * 0.5, room_height * 0.5, layer,
+        obj_memory_fragment, { image_xscale: 0.33, image_yscale: 0.33 });
 }
+
+// undefined indica que ainda não existe uma derrota aguardando o fade.
+derrota_reinicio_sala = undefined;
 
 rm_restart = function()
 {
-	if(ship.hp <= 0)
-	 {
-	   var p_max = 10.5;  
-		if(global.spaceships_points <=p_max) 
-		 {
-		   ship.x = -41;
-		   ship.y = -820.5;
-		   ship.hp = 5;
-		   ship.image_angle = 0;
-		   ship.state = SHIP_STATE.ENTER;
-		   sps_rm_state = RM_SPS.ENEMY;
-		   global.spaceships_points = 0;
-		   if(instance_exists(enemys))
-		    {
-				instance_destroy(enemys[all]);
-			}		   
-		   room_restart();
-		 }
-		else
-		 {
-		   ship.x = -41;
-		   ship.y = -820.5;	 
-           ship.state = SHIP_STATE.ENTER;
-		   ship.state = SHIP_STATE.ENTER;	  
-		   ship.hp = 5;
-		   if(instance_exists(obj_boss1) && instance_exists(obj_boss2))
-		    {
-			  instance_destroy(obj_boss1);
-			  instance_destroy(obj_boss2);			
-			}
-		   global.bosshp = 400;
-           sps_rm_state = RM_SPS.STOP;	
-		 }
-	 }
-}
+    if (ship.hp > 0 || !is_undefined(derrota_reinicio_sala)) return;
+
+    var _controle = instance_find(obj_control, 0);
+    if (_controle == noone) _controle = instance_create_depth(0, 0, -10000, obj_control);
+    if (_controle.fade_in_active || _controle.player_dead_active) return;
+
+    derrota_reinicio_sala = global.spaceships_points <= 10.5;
+    _controle.fade_target_room = room;
+    _controle.fade_restart_room = true;
+    _controle.fade_in_progress = 0;
+    _controle.fade_out_active = false;
+    _controle.fade_in_active = true;
+    global.fade_active = true;
+};
+
+// O fade chama esta rotina com a tela coberta. true reinicia a sala inteira.
+concluir_derrota = function()
+{
+    var _reiniciar_sala = derrota_reinicio_sala;
+    derrota_reinicio_sala = undefined;
+    if (_reiniciar_sala)
+    {
+        global.spaceships_points = 0;
+        return true;
+    }
+
+    ship.x = -41;
+    ship.y = -820.5;
+    ship.hp = 5;
+    ship.image_angle = 0;
+    ship.sprite_index = spr_spaceShip;
+    ship.image_index = 0;
+    ship.state = SHIP_STATE.ENTER;
+
+    if (instance_exists(obj_boss1)) instance_destroy(obj_boss1);
+    if (instance_exists(obj_boss2)) instance_destroy(obj_boss2);
+    if (instance_exists(boss_fragmento)) instance_destroy(boss_fragmento);
+    boss_fragmento = noone;
+    sps_rm_state = RM_SPS.STOP;
+    return false;
+};

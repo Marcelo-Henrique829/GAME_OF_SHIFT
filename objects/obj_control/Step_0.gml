@@ -25,18 +25,6 @@ if (room != fade_current_room)
 }
 #endregion
 
-#region Atalho entre salas de teste
-// K alterna entre plataforma e top-down quando o menu está fechado e a tela pode ser coberta.
-if (keyboard_check_pressed(ord("K")) && !fade_in_active
-    && !player_dead_active && !global.player_in_menu)
-{
-    fade_target_room = (room == Rm_TopDownTest) ? Rm_platform_test : Rm_TopDownTest;
-    fade_in_active = true;
-    fade_in_progress = 0;
-    fade_out_active = false;
-}
-#endregion
-
 #region Fade sincronizado com a morte
 // Converte o quadro da animação de destruição em cobertura entre os pontos
 // configurados no jogador. O max mantém a cobertura que scr_fade_in já avançou.

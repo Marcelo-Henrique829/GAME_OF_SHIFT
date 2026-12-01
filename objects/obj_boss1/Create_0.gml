@@ -50,7 +50,7 @@ boss_in = function()
 	  timer = 520;
    	 }
    }	
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 1250;
@@ -77,7 +77,7 @@ boss_act = function()
 			 }
 	 }
 	 
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 1250;
@@ -105,7 +105,7 @@ boss_move = function()
 	static velx = 0;
 	velx += .1000000;	
 	x -= sin(velx) * 10;
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 1250;
@@ -132,7 +132,7 @@ boss_same_side = function()
 			b_state = BOSS.B_IN2;
 		 }
 	
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 1250;
@@ -153,7 +153,7 @@ boss_in2 = function()
 	    b_state = choose(BOSS.B_APROACH,BOSS.B_SAME_SIDE,BOSS.B_NOONE);
 		timer = 800;
 	 }
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 1250;
@@ -169,7 +169,7 @@ boss_approach = function()
 	 {
 		b_state = BOSS.B_IN2;
 	 }
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 1250;
@@ -187,7 +187,7 @@ boss_noone = function()
 		b_state = choose(BOSS.B_APROACH,BOSS.B_SAME_SIDE,BOSS.B_NOONE);
 		_timer = choose(300,400,540);
 	 }
-if(global.bosshp <= 70)
+if(global.bosshp <= 0)
  {
 	 y = room_height / 2;
 	 x = 1250;
@@ -207,25 +207,33 @@ boss_death = function()
 #endregion
 
 #region draw functions
-x2 = 70;
 
 draw_hp = function()
 {
-	var x1,y1,y2;
-	x1 = 70;
-	//x2 +=1;
-	y1 = 740;
-	y2 = y1 +10;
-	x2 = lerp(x2,global.bosshp,0.03);	
-	var hp_minus = 5
-	if(x2 >= global.bosshp - hp_minus)
-	 {
-		x2 = global.bosshp;
-	 }	
-	//x2 = clamp(x2,0,hp)
-	draw_rectangle(x1,y1,x2,y2,0);
-	//debug:
-	draw_text(x1,y1 - 20,global.bosshp);
+    var _vida = clamp(global.bosshp / SPACESHIP_BOSS_HP, 0, 1);
+    var _largura_gui = display_get_gui_width();
+    var _largura = min(420, _largura_gui * 0.65);
+    var _esquerda = (_largura_gui - _largura) * 0.5;
+    var _direita = _esquerda + _largura;
+    var _base = display_get_gui_height() - 24;
+    var _topo = _base - 12;
+
+    var _cor_anterior = draw_get_colour();
+    var _alpha_anterior = draw_get_alpha();
+    draw_set_alpha(1);
+    draw_set_colour(c_black);
+    draw_rectangle(_esquerda - 2, _topo - 2, _direita + 2, _base + 2, false);
+    draw_set_colour(make_colour_rgb(44, 32, 43));
+    draw_rectangle(_esquerda, _topo, _direita, _base, false);
+
+    if (_vida > 0)
+    {
+        draw_set_colour(make_colour_rgb(214, 57, 80));
+        draw_rectangle(_esquerda, _topo, _esquerda + _largura * _vida, _base, false);
+    }
+
+    draw_set_colour(_cor_anterior);
+    draw_set_alpha(_alpha_anterior);
 }
 
 

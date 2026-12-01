@@ -1,4 +1,4 @@
-if (room != rm_memory_palace && room != rm_memory_room) exit;
+if (room != rm_memory_palace && room != rm_memory_room && room != rm_end) exit;
 
 var _total_paineis = instance_number(obj_panel);
 if (_total_paineis == 0) exit;
@@ -12,6 +12,15 @@ for (var _vista = 0; view_enabled && _vista < view_current; ++_vista)
     break;
 }
 
+if (room == rm_end)
+{
+    var _painel_final = instance_find(obj_panel, 0);
+    scr_desenhar_painel_texto(_painel_final, "Obrigado por jogar", fn_UI_1, noone, painel_atualizar,
+        c_white, 1, 1.08, 0.15, 24, 0.22, 2.5, 0, 2);
+    exit;
+}
+
+var _memorias_completas = global.memory_fragment.total >= global.max_memories;
 if (room == rm_memory_palace)
 {
     if (painel_atualizar) scr_processar_clique_painel_imagem();
@@ -48,7 +57,9 @@ if (room == rm_memory_palace)
                 break;
 
             case 1:
-                scr_desenhar_painel_texto(_painel, "Menu", fn_UI_1, rm_main_menu, painel_atualizar,
+                var _rotulo_saida = _memorias_completas ? "END" : "Menu";
+                var _destino_saida = _memorias_completas ? rm_end : rm_main_menu;
+                scr_desenhar_painel_texto(_painel, _rotulo_saida, fn_UI_1, _destino_saida, painel_atualizar,
                     c_white, 1, 1.08, 0.15, 24, 0.22, 2.5, 0, 2);
                 break;
 
@@ -117,7 +128,6 @@ if (room == rm_memory_palace)
 }
 else
 {
-    var _memorias_completas = global.memory_fragment.total >= global.max_memories;
     for (var _i = 0; _i < _total_paineis; ++_i)
     {
         var _painel = instance_find(obj_panel, _i);

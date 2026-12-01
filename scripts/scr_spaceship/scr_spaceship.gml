@@ -1,7 +1,9 @@
+#macro SPACESHIP_BOSS_HP 400
+
 global.black_screen = 0;
 global.surface = noone;
 global.histop = 0;
-global.bosshp =	100;
+global.bosshp = SPACESHIP_BOSS_HP;
 global.spaceships_points = 0;
 
 // O dano pode ocorrer em quadros consecutivos. Deixa o som atual terminar.

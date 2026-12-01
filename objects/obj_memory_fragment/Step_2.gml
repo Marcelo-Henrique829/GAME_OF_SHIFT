@@ -6,9 +6,19 @@ if (!visible || image_alpha <= 0 || sprite_index == -1 || global.fade_active
 is_hovered = collision_point(mouse_x, mouse_y, id, true, false) != noone;
 if (!is_hovered || !mouse_check_button_pressed(mb_right)) exit;
 
-// Confirma que há um jogador vivo na sala, a qualquer distância do fragmento.
+// Confirma que o jogador da plataforma ou da nave está vivo.
 var _player = instance_find(obj_player_platform, 0);
-if (_player == noone || _player.player_dead || !room_exists(target_room)) exit;
+var _jogador_vivo = false;
+if (_player != noone)
+{
+    _jogador_vivo = !_player.player_dead;
+}
+else
+{
+    var _nave = instance_find(obj_space_ship, 0);
+    _jogador_vivo = _nave != noone && _nave.hp > 0;
+}
+if (!_jogador_vivo || !room_exists(target_room)) exit;
 
 var _controller = instance_find(obj_control, 0);
 if (!instance_exists(_controller)) exit;
