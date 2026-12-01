@@ -1,4 +1,11 @@
 screenshake();
+rm_restart();
+
+if(keyboard_check_pressed(vk_space))
+ {
+	global.spaceships_points = 10.5;
+ }
+
 
 switch(sps_rm_state)
 {

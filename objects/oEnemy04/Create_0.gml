@@ -80,6 +80,11 @@ damage = function()
 			_x += random_range(6,10);
 			_y += random_range(8,12);
 		}
+	if(global.spaceships_points >= 10.5)
+	 {
+		hp = 0;
+	 }
+	
 	
 	if(hp <= 0)
 	 {

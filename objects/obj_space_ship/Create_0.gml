@@ -1,4 +1,5 @@
 mask_index = spr_ss_maskcol;
+image_angle = 0;
 
 //parametros de velocidade
 acel = 6;
@@ -8,7 +9,8 @@ m_vspd  = 10;
 m_hspd  = 12;
 
 //vida e dano
-ar_enemys = [oEnemy_sps,oEnemy_explode,oWreckage];
+ar_enemys = [oEnemy_sps,oEnemy_explode,oWreckage,
+             oEnemy03,oEnemy04,obj_boss1,obj_boss2];
 damage = 0;
 hp = 5; 
 
@@ -46,7 +48,7 @@ ipts = function()
 //iniciando a fase
 ship_enter = function()
 {
-	static _timer = 140;
+	static _timer = 130;
 	_timer--;
 	x = lerp(x,room_width  / 2,.05);
 	y = lerp(y,room_height / 2,.05);
@@ -54,8 +56,8 @@ ship_enter = function()
 if(_timer <= 0)
 	 {
 		state = SHIP_STATE.FLIP_RIGHT;
+		_timer = 130;
 	 }
-
 }
 //estado de controle geral
 ship_control = function()

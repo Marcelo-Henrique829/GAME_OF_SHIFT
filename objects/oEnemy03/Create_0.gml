@@ -67,6 +67,11 @@ damage = function()
 			hp--;
 		}
 		
+	if(global.spaceships_points >= 10.5)
+	 {
+		hp = 0;
+	 }
+		
 	if(hp <= 0)
 	 {
 	    screen_shake(10,12);  

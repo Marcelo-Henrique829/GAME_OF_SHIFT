@@ -26,7 +26,7 @@ b_state = BOSS2.B2_IN;
 
 boss_in = function()
 {		
-   static timer = 300;	
+   static timer = 520;	
 	timer--;
 	x = lerp(x,116,.006);
 	
@@ -41,10 +41,10 @@ boss_in = function()
 	if(_alp <= 0)
      {	
 	  instance_create_layer(x,y - 35,"enemys",obj_boss_gun2);	 
-	  timer = 120;
 	  _sca = 1;
 	  _alp = 1;
-	  b_state = BOSS2.B2_ACT; return 1;
+	  b_state = BOSS2.B2_ACT;
+	  timer = 520;
    	 }
    }	  
 }
@@ -58,12 +58,12 @@ boss_act = function()
 	if(_timer <= 0 )
 	 {
 		x -= 10;
-		
 		if(x <= -20)
 		     {
 				y = 178;
 				x =  room_width + 1800;			
 				b_state = BOSS2.B2_SAME_SIDE;
+				_timer = 800;
 			 }
 	 }
 }

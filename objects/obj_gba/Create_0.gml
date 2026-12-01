@@ -125,14 +125,16 @@ if(instance_exists(block[0]) || instance_exists(block[1]) || instance_exists(blo
 
 draw_mouse = function()
 {
-	static timer = 660;
-	timer--;
-	if(timer > 0)
+	if(ship.hp <= 2)
 	 {
 		draw_sprite_ext(spr_mouse_to_click,current_time / 6,x + (sprite_width / 2),y - 10,1.9,1.9,0,c_white,1);
-		//timer = 0;
 	 }
-	if(ship.hp <= 2)
+
+	static timer = 460;
+	
+	if(timer <= 0) exit;
+	timer--;
+	if(timer > 0)
 	 {
 		draw_sprite_ext(spr_mouse_to_click,current_time / 6,x + (sprite_width / 2),y - 10,1.9,1.9,0,c_white,1);
 	 }

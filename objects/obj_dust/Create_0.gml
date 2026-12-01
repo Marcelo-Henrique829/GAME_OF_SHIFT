@@ -7,7 +7,6 @@ dir = random(359);
 spd = random_range(5,22);
 dim = random_range(image_xscale / 10, image_xscale / 5);
 
-
 effect = function()
 {
 	image_xscale -= dim;
@@ -16,11 +15,9 @@ effect = function()
 	x += lengthdir_x(spd,dir);
 	y += lengthdir_y(spd,dir);
 
-	image_alpha -= random_range(.01,.1);
-	
+	image_alpha -= random_range(.01,.1);	
 	if(image_xscale < 0 )
 	 {
 		instance_destroy();
 	 }
-
 }

@@ -156,20 +156,68 @@ create_explode_enemy();
 create_middle_enemy();
 create_enemy_follow();
 
-//if(global.spaceships_points)
-// {
- 
-// }
+if(global.spaceships_points >= 10.5)
+ {
+		sps_rm_state = RM_SPS.STOP;	
+ }
 
 }
 
 stop_mode = function()
 {
-	static _timer =	360;
+	static _timer =	500;
 	_timer--;	
+	show_debug_message(_timer);
 	if(_timer <= 0)
 	 {
-		sps_rm_state = [2]
+	  instance_create_layer(0 - 150,0 - 150,"enemys",obj_boss1);
+	  instance_create_layer(0 - 150,0 - 150,"enemys",obj_boss2);		 
+	  sps_rm_state = RM_SPS.BOSS;
+	  _timer = 500;
 	 }
 
+}
+
+boss_mode = function()
+{
+	
+	
+}
+
+rm_restart = function()
+{
+	if(ship.hp <= 0)
+	 {
+	   var p_max = 10.5;  
+		if(global.spaceships_points <=p_max) 
+		 {
+		   ship.x = -41;
+		   ship.y = -820.5;
+		   ship.hp = 5;
+		   ship.image_angle = 0;
+		   ship.state = SHIP_STATE.ENTER;
+		   sps_rm_state = RM_SPS.ENEMY;
+		   global.spaceships_points = 0;
+		   if(instance_exists(enemys))
+		    {
+				instance_destroy(enemys[all]);
+			}		   
+		   room_restart();
+		 }
+		else
+		 {
+		   ship.x = -41;
+		   ship.y = -820.5;	 
+           ship.state = SHIP_STATE.ENTER;
+		   ship.state = SHIP_STATE.ENTER;	  
+		   ship.hp = 5;
+		   if(instance_exists(obj_boss1) && instance_exists(obj_boss2))
+		    {
+			  instance_destroy(obj_boss1);
+			  instance_destroy(obj_boss2);			
+			}
+		   global.bosshp = 400;
+           sps_rm_state = RM_SPS.STOP;	
+		 }
+	 }
 }
