@@ -1,7 +1,7 @@
 global.black_screen = 0;
 global.surface = noone;
 global.histop = 0;
-global.bosshp = 400;
+global.bosshp =	100;
 global.spaceships_points = 0;
 
 // O dano pode ocorrer em quadros consecutivos. Deixa o som atual terminar.

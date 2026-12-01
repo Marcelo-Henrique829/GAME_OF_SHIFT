@@ -47,7 +47,13 @@ boss_in = function()
 	  b_state = BOSS2.B2_ACT;
 	  timer = 520;
    	 }
-   }	  
+   }
+if(global.bosshp <= 70)
+ {
+	 y = room_height / 2;
+	 x = 116;
+	b_state = BOSS2.B2_DEATH;
+ }   
 }
 
 boss_act = function()
@@ -67,6 +73,12 @@ boss_act = function()
 				_timer = 800;
 			 }
 	 }
+if(global.bosshp <= 70)
+ {
+	 y = room_height / 2;
+	 x = 116;
+	b_state = BOSS2.B2_DEATH;
+ }	 
 }
 
 boss_same_side = function()
@@ -88,7 +100,12 @@ boss_same_side = function()
 			x = -40;
 			b_state = BOSS2.B2_IN2;
 		 }
-		
+if(global.bosshp <= 70)
+ {
+	 y = room_height / 2;
+	 x = 116;
+	b_state = BOSS2.B2_DEATH;
+ }	
 }
 
 boss_in2 = function()
@@ -103,6 +120,12 @@ boss_in2 = function()
 	    b_state = choose(BOSS2.B2_APROACH,BOSS2.B2_SAME_SIDE,BOSS2.B2_NOONE);  
 		timer = 800;
 	 }
+if(global.bosshp <= 70)
+ {
+	 y = room_height / 2;
+	 x = 116;
+	b_state = BOSS2.B2_DEATH;
+ }	 
 }
 
 damage = function()
@@ -126,7 +149,12 @@ boss_move = function()
 	velx += .1000000;	
 	x += sin(velx) * 10;
 	
-	//y+=b_vspd;
+if(global.bosshp <= 70)
+ {
+	 y = room_height / 2;
+	 x = 116;
+	b_state = BOSS2.B2_DEATH;
+ }
 }
 
 boss_approach = function()
@@ -136,7 +164,12 @@ boss_approach = function()
 	 {
 		b_state = BOSS2.B2_IN2;
 	 }
-
+if(global.bosshp <= 70)
+ {
+	 y = room_height / 2;
+	 x = 116;
+	b_state = BOSS2.B2_DEATH;
+ }
 }
 
 boss_noone = function()
@@ -149,12 +182,18 @@ boss_noone = function()
 		b_state = choose(BOSS2.B2_APROACH,BOSS2.B2_SAME_SIDE,BOSS2.B2_NOONE);
 		_timer = choose(300,400,540);
 	 }
+if(global.bosshp <= 70)
+ {
+	 y = room_height / 2;
+	 x = 116;
+	b_state = BOSS2.B2_DEATH;
+ }	 
 }
 
 boss_death = function()
 {
-	y -= 5;	
-	if(y >= room_height + 40)
+	y += 5;	
+	if(y >= room_height + 120)
 	 {
 		instance_destroy();
 	 }

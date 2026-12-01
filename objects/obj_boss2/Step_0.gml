@@ -1,11 +1,5 @@
 damage();
 
-if(global.bosshp <= 0)
- {
-	 y = room_height / 2;
-	 x = 116;
-	b_state = BOSS2.B2_DEATH;
- }
 
 
 switch(b_state)
