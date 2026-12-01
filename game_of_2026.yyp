@@ -13,6 +13,7 @@
   "defaultScriptType":1,
   "Folders":[
     {"$GMFolder":"","%Name":"Compartilhado","folderPath":"folders/Compartilhado.yy","name":"Compartilhado","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"spr_memories","folderPath":"folders/Compartilhado/spr_memories.yy","name":"spr_memories","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Interface","folderPath":"folders/Compartilhado/Interface.yy","name":"Interface","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Fontes","folderPath":"folders/Compartilhado/Interface/Fontes.yy","name":"Fontes","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Objetos","folderPath":"folders/Compartilhado/Interface/Objetos.yy","name":"Objetos","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -117,7 +118,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.1.0.27",
   },
   "name":"game_of_2026",
   "resources":[
@@ -389,6 +390,10 @@
     {"id":{"name":"spr_lanchonete_parede_3_ph","path":"sprites/spr_lanchonete_parede_3_ph/spr_lanchonete_parede_3_ph.yy",},},
     {"id":{"name":"spr_lighth","path":"sprites/spr_lighth/spr_lighth.yy",},},
     {"id":{"name":"spr_livros","path":"sprites/spr_livros/spr_livros.yy",},},
+    {"id":{"name":"spr_memory_1","path":"sprites/spr_memory_1/spr_memory_1.yy",},},
+    {"id":{"name":"spr_memory_2","path":"sprites/spr_memory_2/spr_memory_2.yy",},},
+    {"id":{"name":"spr_memory_3","path":"sprites/spr_memory_3/spr_memory_3.yy",},},
+    {"id":{"name":"spr_memory_4","path":"sprites/spr_memory_4/spr_memory_4.yy",},},
     {"id":{"name":"spr_memory_fragment_2","path":"sprites/spr_memory_fragment_2/spr_memory_fragment_2.yy",},},
     {"id":{"name":"spr_memory_fragment_3","path":"sprites/spr_memory_fragment_3/spr_memory_fragment_3.yy",},},
     {"id":{"name":"spr_memory_fragment","path":"sprites/spr_memory_fragment/spr_memory_fragment.yy",},},
@@ -533,12 +538,12 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
+    {"roomId":{"name":"rm_memory_palace","path":"rooms/rm_memory_palace/rm_memory_palace.yy",},},
     {"roomId":{"name":"Rm_space_ship_test","path":"rooms/Rm_space_ship_test/Rm_space_ship_test.yy",},},
     {"roomId":{"name":"rm_main_menu","path":"rooms/rm_main_menu/rm_main_menu.yy",},},
     {"roomId":{"name":"rm_platform_level_1","path":"rooms/rm_platform_level_1/rm_platform_level_1.yy",},},
     {"roomId":{"name":"rm_platform_level_2","path":"rooms/rm_platform_level_2/rm_platform_level_2.yy",},},
     {"roomId":{"name":"rm_memory_room","path":"rooms/rm_memory_room/rm_memory_room.yy",},},
-    {"roomId":{"name":"rm_memory_palace","path":"rooms/rm_memory_palace/rm_memory_palace.yy",},},
     {"roomId":{"name":"rm_pointclick_test","path":"rooms/rm_pointclick_test/rm_pointclick_test.yy",},},
     {"roomId":{"name":"Rm_TopDownTest","path":"rooms/Rm_TopDownTest/Rm_TopDownTest.yy",},},
     {"roomId":{"name":"rm_window_test","path":"rooms/rm_window_test/rm_window_test.yy",},},

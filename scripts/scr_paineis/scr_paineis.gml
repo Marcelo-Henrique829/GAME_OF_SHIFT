@@ -9,13 +9,14 @@
 /// @param _velocidade_lerp Fração percorrida por quadro até a posição e escala alvo, entre 0 e 1.
 /// @param _moldura Sprite ajustado às dimensões da imagem. Use -1 para exibir só a imagem.
 /// @param _fonte_texto Fonte da legenda.
-/// @param _escala_texto Tamanho da legenda. Use 1 para o tamanho original da fonte.
+/// @param _escala_texto Escala máxima da legenda. Use 1 para o tamanho original da fonte.
 /// @param _cor_texto Cor da legenda.
 /// @param _distancia_texto Espaço em pixels entre a borda inferior da imagem e a legenda.
+/// @param _largura_quebra_texto Largura máxima da legenda em pixels da sala. Use 0 para acompanhar o painel.
 function scr_desenhar_painel_imagem(_painel, _imagem, _texto = "",
     _escala_base = 0.1, _multiplicador_hover = 1.08, _multiplicador_selecao = 4.8, _velocidade_lerp = 0.15,
     _moldura = spr_window_1, _fonte_texto = fn_UI_2, _escala_texto = 1,
-    _cor_texto = c_black, _distancia_texto = 5)
+    _cor_texto = c_black, _distancia_texto = 5, _largura_quebra_texto = 1000)
 {
     // Aplica a escala inicial na primeira chamada ou quando a imagem troca.
     if (!_painel.painel_imagem_ativo || _painel.sprite_index != _imagem)
@@ -52,7 +53,7 @@ function scr_desenhar_painel_imagem(_painel, _imagem, _texto = "",
         _painel.image_blend, _alpha);
     scr_desenhar_moldura_painel(_painel, _moldura, _alpha);
 
-    if (_texto == "" || !_selecionado) return;
+    if (_texto == "" || !_selecionado || _escala_texto <= 0) return;
 
     // Centraliza a legenda abaixo da imagem e restaura o estado de desenho ao terminar.
     var _fonte_anterior = draw_get_font();
@@ -64,7 +65,23 @@ function scr_desenhar_painel_imagem(_painel, _imagem, _texto = "",
     draw_set_valign(fa_top);
     var _texto_x = (_painel.bbox_left + _painel.bbox_right) * 0.5;
     var _texto_y = _painel.bbox_bottom + _distancia_texto;
-    draw_text_transformed_color(_texto_x, _texto_y, _texto, _escala_texto, _escala_texto,
+
+    var _largura_painel = _painel.bbox_right - _painel.bbox_left;
+    var _largura_disponivel = _largura_quebra_texto > 0 ? _largura_quebra_texto : _largura_painel;
+    _largura_disponivel = clamp(_largura_disponivel, 1, room_width);
+    var _altura_disponivel = max(1, room_height - _texto_y - 8);
+    var _escala_legenda = _escala_texto;
+    if (string_width(_texto) * _escala_legenda > _largura_disponivel) _escala_legenda *= 0.65;
+
+    // Mede as linhas na escala original da fonte antes de desenhá-las.
+    var _largura_quebra = max(1, floor(_largura_disponivel / _escala_legenda));
+    var _largura_legenda = max(1, string_width_ext(_texto, -1, _largura_quebra));
+    var _altura_legenda = max(1, string_height_ext(_texto, -1, _largura_quebra));
+    _escala_legenda = min(_escala_legenda, _largura_disponivel / _largura_legenda,
+        _altura_disponivel / _altura_legenda);
+
+    draw_text_ext_transformed_colour(_texto_x, _texto_y, _texto, -1, _largura_quebra,
+        _escala_legenda, _escala_legenda,
         0, _cor_texto, _cor_texto, _cor_texto, _cor_texto, _alpha);
 
     draw_set_font(_fonte_anterior);

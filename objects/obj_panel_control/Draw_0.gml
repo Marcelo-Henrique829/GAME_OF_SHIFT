@@ -44,15 +44,9 @@ if (room == rm_memory_palace)
         {
             case 0:
                 // A primeira memória abre após a coleta de um fragmento.
-                if (global.memory_fragment.total > 0)
-                {
-                    scr_desenhar_painel_imagem(_painel, spr_memory_ph_2, "Memória");
-                }
-                else
-                {
-                    scr_desenhar_painel_bloqueado(_painel, spr_memory_fragment, "memory blocked");
-                }
-                break;
+                    scr_desenhar_painel_imagem(_painel, spr_memory_1, "Eu não me lembro de muita coisa mas concerteza eu não me lembrava de ser tão feio",0.3);
+
+            break;
 
             case 1:
                 scr_desenhar_painel_texto(_painel, "Menu", fn_UI_1, rm_main_menu, painel_atualizar,
@@ -61,7 +55,7 @@ if (room == rm_memory_palace)
 
             case 2:
                 // O segundo painel exige dois fragmentos.
-                if (global.memory_fragment.total > 1)
+                if (global.memory_fragment.total > 0)
                 {
                     scr_desenhar_painel_imagem(_painel, spr_memory_ph_2, "Memória");
                 }
