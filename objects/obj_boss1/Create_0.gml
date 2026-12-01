@@ -201,8 +201,7 @@ boss_death = function()
 	if(y >= room_height + 120)
 	 {
 		instance_destroy();
-	 }
-	
+	 }	
 }
 
 #endregion
