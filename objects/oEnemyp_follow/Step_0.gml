@@ -1,10 +1,10 @@
-    timer_distroy--;
+    
     if(timer_distroy <= 0)
     {
         instance_destroy();
     }  
     
-	if(global.spaceships_points >= 20.5)
+	if(global.spaceships_points >= 50.5)
 	 {
 		timer_distroy = 0;
 	 }

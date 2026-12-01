@@ -1,4 +1,4 @@
-hp = 40;
+hp = 50;
 spd = 4; 
 shot = oWreckage;
 ship = obj_space_ship;
@@ -60,7 +60,6 @@ effect = function()
 
 damage = function()
 {
-	
 	if(place_meeting(x,y,s_shot)) //levando tiro
 		{			
 			screen_shake(8,12); 
@@ -69,7 +68,7 @@ damage = function()
 			spaceship_play_enemy_damage();
 		}
 		
-	if(global.spaceships_points >= 10.5)
+	if(global.spaceships_points >= 50.5)
 	 {
 		hp = 0;
 	 }

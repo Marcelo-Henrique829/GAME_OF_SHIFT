@@ -86,15 +86,15 @@ create_explode_enemy = function()
 
 create_enemy_shooter = function()
 {
-	static _timer = 720;
+	static _timer = 800;
 	_timer--;
 	var _posy = choose(-151,994);
 	var _posx = room_width / 2;
 	if(_timer <= 0)
 	 {
 		var _enemy = instance_create_layer(_posx,_posy,"enemys",enemys[2]);
-		static _t_min = 8;
-		static _t_max = 20;
+		static _t_min = 15;
+		static _t_max = 25;
 		_timer =irandom_range(game_get_speed(gamespeed_fps)*_t_min,
 		game_get_speed(gamespeed_fps)*_t_max);
 	 }
@@ -102,19 +102,18 @@ create_enemy_shooter = function()
 
 create_middle_enemy = function()
 {
-	static _timer = 1600;
+	static _timer = game_get_speed(gamespeed_fps) * 36;
 	_timer--;
 	if(_timer <= 0)
 	 {
 		instance_create_layer(-20,0,"enemys",enemys[3]);
-		_timer = choose(2200,3600,5800,7000);
+		_timer = choose(3200,4600,5800,6400);
 	 }
-	
 }
 
 create_enemy_follow = function()
 {
-	static _timer = game_get_speed(gamespeed_fps) * 30;
+	static _timer = choose(game_get_speed(gamespeed_fps) * 80,game_get_speed(gamespeed_fps) * 100);
 	_timer--;
 	if(_timer <= 0)
 	 {
@@ -159,11 +158,10 @@ create_explode_enemy();
 create_middle_enemy();
 create_enemy_follow();
 
-if(global.spaceships_points >= 10.5)
+if(global.spaceships_points >= 55.5)
  {
 		sps_rm_state = RM_SPS.STOP;	
  }
-
 }
 
 stop_mode = function()

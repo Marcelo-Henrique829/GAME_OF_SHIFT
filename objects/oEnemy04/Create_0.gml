@@ -1,4 +1,4 @@
-hp = 300;
+hp = 360;
 x = room_width / 2;
 y = -110;
 
@@ -33,7 +33,7 @@ goto_room = function()
 search = function()
 { 	
 	image_angle+= 3
-	static _timer = game_get_speed(gamespeed_fps) * 3;
+	static _timer = game_get_speed(gamespeed_fps) * 8;
 	_timer--;
 	damage()
 	if(_timer <= 0)
@@ -45,15 +45,15 @@ search = function()
 shot = function()
 {
 	damage();
-	image_angle += (hp / 24) + 0.4;	
+	image_angle += (hp / 32) + 0.4;	
 	static _t_shot = 20;
 	_t_shot--;
 	if(_t_shot <= 0)
 	 {
 		screen_shake(2,2);
 		var _s = instance_create_layer(x,y,"shot",oWreckage);
-		_s.hspeed = lengthdir_x(50,image_angle);
-		_s.vspeed = lengthdir_y(50,image_angle);
+		_s.hspeed = lengthdir_x(36,image_angle);
+		_s.vspeed = lengthdir_y(36,image_angle);
 		_s.image_xscale = 3.2;
 		_s.image_yscale = 3.2;
 		aud_play_sound(sfx_enemy_shot, AUDIO_PRIORITY.ENEMY, false, 0.5);
@@ -82,7 +82,7 @@ damage = function()
 			_x += random_range(6,10);
 			_y += random_range(8,12);
 		}
-	if(global.spaceships_points >= 10.5)
+	if(global.spaceships_points >= 55.5)
 	 {
 		hp = 0;
 	 }

@@ -7,7 +7,8 @@ gun = function()
 	
 image_angle = point_direction(obj_boss2.x,obj_boss2.y,obj_space_ship.x,obj_space_ship.y);
 
-static timer = 180;
+if(obj_boss1.b_state == BOSS2.B2_DEATH) exit;
+static timer = 300;
 timer--;
 
 	if(timer <= 0)
@@ -20,6 +21,6 @@ timer--;
 		_s.hspeed = lengthdir_x(s_spd,image_angle);
 		_s.vspeed = lengthdir_y(s_spd,image_angle);
 		aud_play_sound(sfx_enemy_shot, AUDIO_PRIORITY.ENEMY, false, 0.5);
-		timer = 40;
+		timer = 50;
 	 }
 }

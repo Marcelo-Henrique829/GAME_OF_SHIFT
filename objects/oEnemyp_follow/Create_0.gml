@@ -3,7 +3,7 @@ randomise();
  y = irandom_range(200,room_width - 500);
     hspd = 0;
 
-timer_distroy = game_get_speed(gamespeed_fps) * 10.5;
+timer_distroy = game_get_speed(gamespeed_fps) * 20;
 
 _timer = game_get_speed(gamespeed_fps) * 1;
 enum ENEY5_STATES
@@ -41,12 +41,13 @@ image_angle+=2.3;
 
 vel_poss_in = function()
 {
+timer_distroy--;	
 image_angle+=2.3;	
 	static _timer_o = game_get_speed(gamespeed_fps) * 1.5;
 	_timer_o--;
 	if(_timer_o <= 0) 
 	 {		 
-		_timer = game_get_speed(gamespeed_fps) * 1;
+		_timer = game_get_speed(gamespeed_fps) * 2;
 		_timer_o = game_get_speed(gamespeed_fps) * 1.5;
 		state = ENEY5_STATES.RNG_POSS;
 	 }

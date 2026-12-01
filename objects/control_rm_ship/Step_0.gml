@@ -1,4 +1,5 @@
 screenshake();
+
 if (!instance_exists(ship)) exit;
 if (ship.hp <= 0)
 {
