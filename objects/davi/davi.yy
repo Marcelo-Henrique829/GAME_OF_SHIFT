@@ -3,6 +3,7 @@
   "%Name":"davi",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"davi",
@@ -11,10 +12,7 @@
     "name":"Equipe",
     "path":"folders/Compartilhado/Menu/Objetos/Creditos/Equipe.yy",
   },
-  "parentObjectId":{
-    "name":"ico_credit_parent",
-    "path":"objects/ico_credit_parent/ico_credit_parent.yy",
-  },
+  "parentObjectId":null,
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -32,7 +30,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_photocredit_placeholder",
+    "path":"sprites/spr_photocredit_placeholder/spr_photocredit_placeholder.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

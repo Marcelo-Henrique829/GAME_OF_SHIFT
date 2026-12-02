@@ -1,7 +1,7 @@
 //draw_info();
 
 draw_self();
-
+/*
 draw_set_font(fnt_shortcut);
 draw_set_valign(1);
 draw_set_halign(1);
@@ -16,4 +16,5 @@ draw_set_halign(1);
 
 draw_set_valign(-1);
 draw_set_halign(-1);
-draw_set_font(-1)
+draw_set_font(-1)*/
+draw_info();
