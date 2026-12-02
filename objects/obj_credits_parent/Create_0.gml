@@ -74,12 +74,22 @@ instance_obj = function(_obj = obj_credit_arquive)
 		/*var _inst =	instance_create_depth((room_width / 2) +(5 * (_qtd_instance)),
 		(room_height / 2)+(5 * (_qtd_instance)),0,_obj);*/
 
-        var _inst = instance_create_depth((room_width /2) - (_spr_width / 2)+(5* _qtd_instance),
+        var _inst = instance_create_depth((room_width /2) - (_spr_width / 2)+(5* (_qtd_instance+1)),
 	    (room_height / 2)- (_spr_height / 2)+(5 * (_qtd_instance)),-1,_obj);			
 		
 	  }		
 		
 		if(_qtd_instance <= 5) exit;
+
+			var ar_size = array_length(obj_credit_arquive.credit_ar)-1; 
+			for(var i = 0;i<= ar_size;i++)
+			 {
+				if(instance_exists(obj_credit_arquive.credit_ar[i]))
+				 {
+				  instance_destroy(obj_credit_arquive.credit_ar[i])
+				 }
+			 }
+		
 		instance_destroy(obj_credit_arquive);
 }
 
